@@ -23,7 +23,7 @@ Type | Bytes |Description
 
 ## Sections
 
-Section sizes are often variable in length and therefore many parts cannot be located at a fixed byte offset. PES versions 1 and 4 and PEC have a fixed predefined palette of 64 threads. PES versions 5 and 6 replace this with configurable threads.
+Section sizes are often variable in length and therefore many parts cannot be located at a fixed byte offset. PES versions 1 through 4 have a fixed predefined [PEC thread palette](PEC-thread-palette) of 64 threads. PES versions 5 and 6 replace this with configurable threads.
 
 Section | Description
 --- | ---
