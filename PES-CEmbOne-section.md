@@ -34,7 +34,7 @@ Type | Bytes | Value | Description
 
 #### CSewSeg stitch list subsection
 
-The CSewSeg stitch list subsection is divided into stitch blocks. The last block does not end with the continuation code `0x8003` and so is 2 bytes shorter than the others. Some files seems to limit the number of stitches to a maximum 1000 per block, is this required?
+The CSewSeg stitch list subsection is divided into stitch blocks. The last block does not end with the continuation code `0x8003` and so is 2 bytes shorter than the others. Some files seem to limit the number of stitches to a maximum of 1000 per block, is this required?
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
