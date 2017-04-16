@@ -27,8 +27,8 @@ Type | Bytes | Value | Description
 `u16` | 2 | `0x01E0` (typical) | Unknown
 `u16` | 2 | `0x01B0` (typical) | Unknown
 | | 4 | | Unknown
-`pec_stitch_list` | | | PEC stitch list subsection
-`pec_thumbnail_images` | | | PEC thumbnail image subsection
+[`pec_stitch_list`](#pec-stitch-list-subsection) | | | PEC stitch list subsection
+[`pec_thumbnail_images`](#pec-thumbnail-image-subsection) | | | PEC thumbnail image subsection
 
 #### PEC stitch list subsection
 
