@@ -4,7 +4,7 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0001"` \| `"0040"` \| `"0050"` \| `"0060"` | Version 1, 4, 5 or 6
-`u32` | 4 | | Absolute PEC section byte offset
+`u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 
 #### Version 1 header section
 
