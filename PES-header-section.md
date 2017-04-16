@@ -12,7 +12,7 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0001"` | Version 1
-`u32` | 4 | | Absolute PEC section byte offset
+`u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `0` \| `1` \| ? | Unknown
 `u16` | 2 | `1` (typical) | Unknown
 `u16` | 2 | `1` (typical) | Unknown
@@ -25,7 +25,7 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0002"` \| `"0020"` \| ? | Version 2
-`u32` | 4 | | Absolute PEC section byte offset
+`u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | | Hoop width [millimeter]
 `u16` | 2 | | Hoop height [millimeter]
 `u16` | 2 | | Unknown, sewing area?
@@ -46,7 +46,7 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0003"` \| `"0030"` \| ? | Version 3
-`u32` | 4 | | Absolute PEC section byte offset
+`u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `1` (typical) | Unknown
 `u8` | 1 | `0x30` (typical) | Unknown
 `u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
@@ -70,11 +70,11 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0040"` | Version 4
-`u32` | 4 | | Absolute PEC section byte offset
+`u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `1` (typical) | Unknown
 `u8` | 1 | `0x30` (typical) | Unknown
 `u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
-`description_strings` | | | Description strings
+[`description_strings`](#description-strings-subsection) | | | Description strings
 `u8` | 2 | `0` (typical) | Unknown
 `u16` | 2 | | Hoop width [millimeter]
 `u16` | 2 | | Hoop height [millimeter]
@@ -97,11 +97,11 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0050"` | Version 5
-`u32` | 4 | | Absolute PEC section byte offset
+`u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `1` (typical) | Unknown
 `u8` | 1 | `0x30` (typical) | Unknown
 `u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
-`description_strings` | | | Description strings
+[`description_strings`](#description-strings-subsection) | | | Description strings
 `u16` | 2 | `0` (typical) | Unknown, optimize hoop change?
 `u16` | 2 | | Hoop width [millimeter]
 `u16` | 2 | | Hoop height [millimeter]
@@ -114,9 +114,9 @@ Type | Bytes | Value | Description
 `u16` | 2 | `100` (typical) | Unknown, grid interval?
 `u8` | 1 | `1` (typical) | Unknown
 `u8` | 4 | `0` (typical) | Unknown
-`affine_transform` | 24 | | Affine transform
+[`affine_transform`](#affine-transform-subsection) | 24 | | Affine transform
 `u8` | 6 | `0` (typical) | Unknown
-`color_list` | | | Color list subsection
+[`color_list`](#color-list-subsection) | | | Color list subsection
 `u16` | 2 | `1` (typical) | Unknown
 `u16` | 2 | `0xFFFF` (typical) | Unknown
 `u16` | 2 | `0` (typical) | Unknown
@@ -127,11 +127,11 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | PES Identification
 `char` | 4 | `"0060"` | Version 6
-`u32` | 4 | | Absolute PEC section byte offset
+`u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `1` (typical) | Unknown
 `u8` | 1 | `0x30` (typical) | Unknown
 `u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
-`description_strings` | | | Description strings
+[`description_strings`](#description-strings-subsection) | | | Description strings
 `u16` | 2 | `0` (typical) | Unknown, optimize hoop change?
 `u16` | 2 | `0` (typical) | Unknown, design page is custom?
 `u16` | 2 | | Hoop width [millimeter]
@@ -150,9 +150,9 @@ Type | Bytes | Value | Description
 `u16` | 2 | `15` \| `100` \| ? | Unknown, grid interval?
 `u8` | 1 | `1` (typical) | Unknown
 `u8` | 4 | `0` (typical) | Unknown
-`affine_transform` | 24 | | Affine transform
+[`affine_transform`](#affine-transform-subsection) | 24 | | Affine transform
 `u8` | 6 | `0` (typical) | Unknown
-`color_list` | | | Color list subsection
+[`color_list`](#color-list-subsection) | | | Color list subsection
 `u16` | 2 | `1` (typical) | Unknown
 `u16` | 2 | `0xFFFF` (typical) | Unknown
 `u16` | 2 | `0` (typical) | Unknown
@@ -188,7 +188,7 @@ Type | Bytes | Value | Description
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u16` | 2 | | Number of following color subsections
-`color` | | | Color subsections
+[`color`](#color-subsection) | | | Color subsections
 
 #### Color subsection
 
