@@ -1,6 +1,6 @@
 [Home](https://github.com/frno7/libpes/wiki)
 
-PES format description
+**PES format description**
   - [PES format overview](PES-format-description)
   - [PES header section](PES-header-section)
     - [Version 1](PES-header-section#version-1-header-section)
