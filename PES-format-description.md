@@ -4,7 +4,7 @@ The PEC format is embedded within the PES format, and so the same sewing coordin
 
 ## Unknown parts
 
-Several parts of the PES format remain unknown and are not properly described in this wiki. If you happen to understand these parts and is happy to contribute, please do!
+Several parts of the PES format remain unknown and are not properly described in this wiki. If you happen to understand these parts and are happy to contribute, please do!
 
 Some concepts would also need to be explained in more detail. For example under what circumstances the [affine transformation](PES-header-section#affine-transform-subsection) matrix in the [CEmbOne section](PES-CEmbOne-section) is applied.
 
@@ -29,7 +29,7 @@ Section | Description
 --- | ---
 [Header](PES-header-section) | Format id, version, name, colors, etc.
 [CEmbOne](PES-CEmbOne-section) | Coordinate transformation matrix, etc.
-[CSewSeg](PES-CEmbOne-section#csewseg-section) | Stitch sewing coordinates, etc.
+[CSewSeg](PES-CSewSeg-section) | Stitch sewing coordinates, etc.
 [CEmbCirc](PES-CEmbCirc-section) | Unknown
 [CEmbRect](PES-CEmbRect-section) | Unknown
 [CEmbLine](PES-CEmbLine-section) | Unknown
