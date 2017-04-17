@@ -38,4 +38,4 @@ Type | Bytes | Value | Description
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u16` | 2 | | Block index where change of thread takes effect, starting from zero
-`u16` | 2 | | In PES versions 1 through 4 this is a [PEC thread palette](PEC-thread-palette) index and in versions 5 and 6 this is a thread index
+`u16` | 2 | | In PES versions 1 through 4 this is a [PEC thread palette](PEC-thread-palette) index and in versions 5 and 6 this is a [thread index](PES-header-section#color-list-subsection) defined in the [PES header section](PES-header-section)
