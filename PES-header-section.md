@@ -1,9 +1,9 @@
-The first 12 bytes of the header section are common to all versions.
+The first 12 bytes of the header section are common to all versions. PES versions 1 through 4 have a fixed predefined [PEC thread palette](PEC-thread-palette) of 64 threads. PES versions 5 and 6 replace this with configurable threads.
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
-`char` | 4 | `"0001"` \| `"0040"` \| `"0050"` \| `"0060"` | Version 1, 4, 5 or 6
+`char` | 4 | `"0001"` \| `"0020"` \| `"0030"` \| `"0040"` \| `"0050"` \| `"0060"` | Version 1, 2, 3, 4, 5 or 6
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 
 #### Version 1 header section
@@ -24,7 +24,7 @@ Type | Bytes | Value | Description
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
-`char` | 4 | `"0002"` \| `"0020"` \| ? | Version 2
+`char` | 4 | `"0020"` | Version 2
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | | Hoop width [millimeter]
 `u16` | 2 | | Hoop height [millimeter]
@@ -45,7 +45,7 @@ Type | Bytes | Value | Description
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
-`char` | 4 | `"0003"` \| `"0030"` \| ? | Version 3
+`char` | 4 | `"0030"` | Version 3
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `1` (typical) | Unknown
 `u8` | 1 | `0x30` (typical) | Unknown
@@ -203,7 +203,7 @@ Type | Bytes | Value | Description
 `u8` | 1 | `0xA` \| `0xB` \| ? | Color type?
 `u8` | 3 | `0` (typical) | Unknown
 `u8` | 1 | S2 | Length of following string
-`char` | S2 | `"17"` \| `"21"` \| etc. | PEC palette index?
+`char` | S2 | `"17"` \| `"21"` \| etc. | [PEC thread palette](PEC-thread-palette) index?
 `u8` | 1 | S3 | Length of following string
 `char` | S3 | `"Isacord 40"` \| etc. | Thread type
 `u8` | 1 | `0` (typical) | Unknown
