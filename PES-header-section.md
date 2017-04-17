@@ -26,8 +26,7 @@ Type | Bytes | Value | Description
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0020"` | Version 2
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
-`u16` | 2 | | Hoop width [millimeter]
-`u16` | 2 | | Hoop height [millimeter]
+[`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
 `u16` | 2 | | Unknown, sewing area?
 `u16` | 2 | | Unknown, design page background color?
 `u16` | 2 | | Unknown, design page foreground color?
@@ -50,8 +49,7 @@ Type | Bytes | Value | Description
 `u16` | 2 | `1` (typical) | Unknown
 `u8` | 1 | `0x30` (typical) | Unknown
 `u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
-`u16` | 2 | | Hoop width [millimeter]
-`u16` | 2 | | Hoop height [millimeter]
+[`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
 `u16` | 2 | | Unknown, sewing area?
 `u16` | 2 | | Unknown, design page background color?
 `u16` | 2 | | Unknown, design page foreground color?
@@ -76,8 +74,7 @@ Type | Bytes | Value | Description
 `u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
 [`description_strings`](#description-strings-subsection) | | | Description strings
 `u8` | 2 | `0` (typical) | Unknown
-`u16` | 2 | | Hoop width [millimeter]
-`u16` | 2 | | Hoop height [millimeter]
+[`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
 `u16` | 2 | `0` (typical) | Unknown, sewing area?
 `u16` | 2 | `7` (typical) | Unknown, design page background color?
 `u16` | 2 | `19` (typical) | Unknown, design page foreground color?
@@ -103,8 +100,7 @@ Type | Bytes | Value | Description
 `u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
 [`description_strings`](#description-strings-subsection) | | | Description strings
 `u16` | 2 | `0` (typical) | Unknown, optimize hoop change?
-`u16` | 2 | | Hoop width [millimeter]
-`u16` | 2 | | Hoop height [millimeter]
+[`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
 `u16` | 2 | `0` (typical) | Unknown, sewing area?
 `u16` | 2 | `7` (typical) | Unknown, design page background color?
 `u16` | 2 | `19` (typical) | Unknown, design page foreground color?
@@ -134,8 +130,7 @@ Type | Bytes | Value | Description
 [`description_strings`](#description-strings-subsection) | | | Description strings
 `u16` | 2 | `0` (typical) | Unknown, optimize hoop change?
 `u16` | 2 | `0` (typical) | Unknown, design page is custom?
-`u16` | 2 | | Hoop width [millimeter]
-`u16` | 2 | | Hoop height [millimeter]
+[`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
 `u16` | 2 | `0` (typical) | Unknown, sewing area?
 `u16` | 2 | `200` (typical) | Unknown
 `u16` | 2 | `200` (typical) | Unknown
@@ -156,6 +151,13 @@ Type | Bytes | Value | Description
 `u16` | 2 | `1` (typical) | Unknown
 `u16` | 2 | `0xFFFF` (typical) | Unknown
 `u16` | 2 | `0` (typical) | Unknown
+
+#### Hoop size subsection
+
+Type | Bytes | Value | Description
+--- | ---: | --- | ---
+`u16` | 2 | | Hoop width [millimeter]
+`u16` | 2 | | Hoop height [millimeter]
 
 #### Description strings subsection
 
