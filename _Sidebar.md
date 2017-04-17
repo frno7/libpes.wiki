@@ -10,5 +10,6 @@
     - [Version 5](PES-header-section#version-5-header-section)
     - [Version 6](PES-header-section#version-6-header-section)
   - [PES CEmbOne section](PES-CEmbOne-section)
+  - [PES CSewSeg section](PES-CSewSeg-section)
   - [PEC section](PEC-section)
   - [PEC thread palette](PEC-thread-palette)
