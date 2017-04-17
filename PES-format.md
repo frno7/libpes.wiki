@@ -17,13 +17,13 @@ Type | Bytes |Description
 `char` | 1 | [ASCII](https://en.wikipedia.org/wiki/ASCII) text (not `NUL` terminated)
 `u8` | 1 | 8 bit unsigned integer
 `u16` | 2 | 16 bit unsigned integer
-`s16` | 2 | 16 bit signed integer in stitch coordinate space (`1` represents 0.1 millimeters)
+`s16` | 2 | 16 bit signed integer in stitch coordinate space where `1` represents 0.1 millimeters
 `u32` | 4 | 32 bit unsigned integer
 `f32` | 4 | 32 bit [single-precision floating-point number](https://en.wikipedia.org/wiki/Single-precision_floating-point_format)
 
 ## Sections
 
-Section sizes are often variable in length and therefore many parts cannot be located at a fixed byte offset. PES versions 1 through 4 have a fixed predefined [PEC thread palette](PEC-thread-palette) of 64 threads. PES versions 5 and 6 replace this with configurable threads.
+Section sizes are often variable in length and therefore many parts cannot be located at a fixed byte offset.
 
 Section | Description
 --- | ---
