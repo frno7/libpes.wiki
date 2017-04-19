@@ -8,7 +8,7 @@ The only thing that reads the PES block is PE-DESIGN which is proprietary, Windo
 
 `#  P  E  S  0  0  0  1  .  .  .  .  .  .  .  .  .  .  .  .  .  . `
 
-This is, #PES0001 followed by a single byte 0x16 and then 13 zeros. This is immediately followed by the PEC block. All software, other than PE-DESIGN, will read this as correct. This is a valid PES block for a Version 1 blank document. Only PE-DESIGN reads the PEC block all other software will read the PEC block only.
+This is, #PES0001 followed by a single byte 0x16 and then 13 zeros. This is immediately followed by the PEC block. All software will read this as correct. This is a valid PES block for a Version 1 blank document. Only PE-DESIGN reads the PES block all other software will read the PEC block only, to PE-DESIGN this is a valid blank document.
 
 It is also possible truncate the header, and nearly no software will realize there is an invalid header because most all software doesn't read the PES header or anything about the PES part of the file:
 
