@@ -1,4 +1,12 @@
-Section sizes are often variable in length and therefore many parts cannot be located at a fixed byte offset.
+The sections within PES are properly modular. They either occur or they do not occur. They occur in the same order, and changing this order will cause PE-DESIGN to crash.
+
+Each section is terminated with a control sequence of either FF00 (CONTINUE) or 0000 (END). If, for example, the header is the only block it will end with 0000.
+
+This means whatever parsing the file needs to stop reading the file is over. If the control code is FF00 then it should continue reading. If the header declares there are zero stitch blocks but the control code says continue reading it will throw an error. If the header declares there is 1 section within the CEmbOne/CSewSeg block but the control code is 0000 (even if that data is there) it will throw an error.
+
+All sections contain 2 bytes of data before their names to declaring the length of the name. So CEmbRect is 8 digits so it has a u16 8, before the letters "CEmbRect" but CSewSeg has 7 digits so it that name is declared with u16 7. So if we have a CEmbRect section we will have a FF00 (to say we should continue reading), 08 00 (to say we have 8 digits in the name), then CEmbRect to declare the section.
+
+Section sizes are often variable in length, owing to the number of points in various sections etc. So exact byte offsets cannot be given, but they can be broken into sets of discrete objects within themselves.
 
 Section | Description
 --- | ---
