@@ -20,4 +20,4 @@
     - [PES CLetter section](PES-CLetter-section)
     - [PES CEmbNText section](PES-CEmbNText-section)
   - [PEC section](PEC-section)
-    - [PEC thread palette](PEC-thread-palette)
+  - [PEC thread palette](PEC-thread-palette)
