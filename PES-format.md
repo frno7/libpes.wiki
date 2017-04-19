@@ -20,10 +20,12 @@ The PES and PEC sections are distinct and disjoint and have their own convention
 
 ## Sections
 
+Section | Description
 --- | ---
 [PES](PES-section) | PE-DESIGN data, loaded only by Brother software
 [PEC](PEC-section) | Embroidery machine data, for use with Brother hardware.
 
+Section sizes are often variable in length and therefore many parts cannot be located at a fixed byte offset.
 
 ## Basic types
 
