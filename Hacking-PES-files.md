@@ -3,6 +3,7 @@ As a practical concern, most embroidery in .pes format does not actually contain
 The only thing that reads the PES block is PE-DESIGN which is proprietary, Windows only, and expensive (like nearly all embroidery software). So if the desire is to use Brother embroidery machines rather than Brother embroidery software it would be sufficient to write a minimal PES block a version 1 header and declare the start of the PEC block just after the header and no segment-block elements:
 
 File: 23 50 45 53 30 30 30 31 16 00 00 00 00 00 00 00 00 00 00 00 00 00
+
 File:  #  P  E  S  0  0  0  1  .  .  .  .  .  .  .  .  .  .  .  .  .  . 
 
 This is, #PES0001 followed by a single byte 0x16 and then 13 zeros. This is immediately followed by the PEC block. All software, other than PE-DESIGN, will read this as correct. This is a valid PES block for a Version 1 blank document. Only PE-DESIGN reads the PEC block all other software will read the PEC block only.
@@ -10,6 +11,7 @@ This is, #PES0001 followed by a single byte 0x16 and then 13 zeros. This is imme
 It is also possible truncate the header, and nearly no software will realize there is an invalid header because most all software doesn't read the PES header or anything about the PES part of the file:
 
 File: 23 50 45 53 30 30 30 31 0C 00 00 00 
+
 File:  #  P  E  S  0  0  0  1  .  .  .  .  
 
 This is an invalid header, but no software other than PE-DESIGN will realize it, because nearly all software only reads the file version preamble, e.g. #PES0001, then the 4 bytes for where it needs to seek within the file to find the PEC block, and then the PEC block. Here we simply declare it starts at the 12th byte, and omit the 10 zeros additionals zeros which would make the header valid. Other software won't notice, and PE-DESIGN will throw an error, rather than load a blank document without objection.
