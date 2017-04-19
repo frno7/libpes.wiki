@@ -2,7 +2,7 @@
 
 **PES format**
   - [PES format overview](PES-format)
-  - [PES](PES-section)
+  - [PES section](PES-section)
     - [PES header section](PES-header-section)
       - [Version 1](PES-header-section#version-1-header-section)
       - [Version 2](PES-header-section#version-2-header-section)
