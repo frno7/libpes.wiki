@@ -4,15 +4,7 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u16` | 2 | `7` | Length of following string
 `char` | 7 | `"CEmbOne"` | CEmbOne identification
-`s16` | 2 | | Minimum x coordinate in [CSewSeg](PES-CSewSeg-section) section
-`s16` | 2 | | Minimum y coordinate in [CSewSeg](PES-CSewSeg-section) section
-`s16` | 2 | | Maximum x coordinate in [CSewSeg](PES-CSewSeg-section) section
-`s16` | 2 | | Maximum y coordinate in [CSewSeg](PES-CSewSeg-section) section
-`s16` | 2 | | Minimum x coordinate in [CSewSeg](PES-CSewSeg-section) section (repeated?)
-`s16` | 2 | | Minimum y coordinate in [CSewSeg](PES-CSewSeg-section) section (repeated?)
-`s16` | 2 | | Maximum x coordinate in [CSewSeg](PES-CSewSeg-section) section (repeated?)
-`s16` | 2 | | Maximum y coordinate in [CSewSeg](PES-CSewSeg-section) section (repeated?)
-[`affine_transform`](PES-header-section#affine-transform-subsection) | 24 | | Affine transform
+`section` | 40 | | [Block Geometry](PES-Geometry), Extents and Affine Transformation
 `u16` | 2 | `1` (typical) | Unknown
 `s16` | 2 | | [CSewSeg](PES-CSewSeg-section) x coordinate translation?
 `s16` | 2 | | [CSewSeg](PES-CSewSeg-section) y coordinate translation?
