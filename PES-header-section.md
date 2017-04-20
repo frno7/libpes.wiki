@@ -110,7 +110,7 @@ Type | Bytes | Value | Description
 `u16` | 2 | `100` (typical) | Unknown, grid interval?
 `u8` | 1 | `1` (typical) | Unknown
 `u8` | 4 | `0` (typical) | Unknown
-[`affine_transform`](#affine-transform-subsection) | 24 | | Affine transform
+[`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform
 `u8` | 6 | `0` (typical) | Unknown
 [`color_list`](#color-list-subsection) | | | Color list subsection
 `u16` | 2 | `1` (typical) | Unknown
@@ -145,7 +145,7 @@ Type | Bytes | Value | Description
 `u16` | 2 | `15` \| `100` \| ? | Unknown, grid interval?
 `u8` | 1 | `1` (typical) | Unknown
 `u8` | 4 | `0` (typical) | Unknown
-[`affine_transform`](#affine-transform-subsection) | 24 | | Affine transform
+[`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform
 `u8` | 6 | `0` (typical) | Unknown
 [`color_list`](#color-list-subsection) | | | Color list subsection
 `u16` | 2 | `1` (typical) | Unknown
@@ -173,17 +173,6 @@ Type | Bytes | Value | Description
 `char` | S4 | | Keywords string
 `u8` | 1 | S5 | Length of following string
 `char` | S5 | | Comments string
-
-#### Affine transform subsection
-
-Type | Bytes | Value | Description
---- | ---: | --- | ---
-`f32` | 4 | `1.0f` (identity) | Row 1 column 1 of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `0.0f` (identity) | Row 2 column 1 of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `0.0f` (identity) | Row 1 column 2 of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `1.0f` (identity) | Row 2 column 2 of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `0.0f` (identity) | Row 1 column 3 of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `0.0f` (identity) | Row 2 column 3 of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
 
 #### Color list subsection
 
