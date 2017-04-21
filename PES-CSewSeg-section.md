@@ -1,4 +1,4 @@
-The first [CSewSeg segment block](#csewseg-segment-block)'s header is in the [CEmbOne](PES-cembone-section) block. If the [PES header](PES-header-section) declares the number of [csewseg_segment_block](#csewseg-segment-block) to be 1, then this block contains only the [csewseg_segment_block](#csewseg-segment-block). If zero then this block would be omitted. But, if greater than one, then additional [`headers`](#csewseg-header) and [csewseg_segment_blocks](#csewseg-segment-block) are appended to in this block.
+The first [CSewSeg segment block](#csewseg-segment-block)'s header is the data of the [CEmbOne](PES-cembone-section) block. If the [PES header](PES-header-section) declares the number of [csewseg_segment_block](#csewseg-segment-block) to be 1, then this block contains only the [csewseg_segment_block](#csewseg-segment-block). If zero then this block would be omitted. But, if greater than one, then additional [`headers`](#csewseg-header) and [csewseg_segment_blocks](#csewseg-segment-block) are appended to in this block.
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
