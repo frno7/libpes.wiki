@@ -6,11 +6,10 @@ PES version 1. The only blocks contained within the format were the [CEmbOne](PE
 
 Later versions of PES have higher level objects which contain vector shapes and information about how these are filled when it renders. If a PES version 6 design, for example, contained a rectangle object. The PES block would have a [CEmbRect](PES-CEmbRect-section) object only. The PEC block would have all the commands for the machine to sew that according to the pathing chosen by the instance that saved the .pes file. The reason for this is if PE-Design loses the information it used to generate the PEC data namely that it was a rectangle at this specific location it becomes impossible to do operations like change the spacing between the scanlines within the rectangle, because after reloading the file all the program would have access to are the line segments; losing the shape makes rerendering that shape with a different fill density impossible.
 
+Fully grasping these elements of the format allow for [hacking pes files](Hacking-PES-files) or ways to modify them in logically consistent but weird methods.
+
 ## Unknown parts
-
-Several parts of the PES format remain unknown and are not properly described in this wiki. If you happen to understand these parts and are happy to contribute, please do!
-
-Some concepts would also need to be explained in more detail. For example under what circumstances the [affine transformation](PES-header-section#affine-transform-subsection) matrix in the [CEmbOne section](PES-CEmbOne-section) is applied.
+Several parts of the PES format remain [unknown](Unknown) and are not properly described in this wiki. If you happen to understand these parts and are happy to contribute, please do!
 
 ## File Format
 
