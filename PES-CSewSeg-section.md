@@ -5,8 +5,8 @@ Type | Bytes | Value | Description
 `u16` | 2 | `7` | Length of following string
 `char` | 7 | `"CSewSeg"` | CSewSeg identification
 [`csewseg_segment_block`](#csewseg-segment-block) | | | CSewSeg segment block
-[`csewseg_header`](#csewseg-header) | | | (Optional) CSewSeg header
-[`csewseg_segment_block`](#csewseg-segment-block) | | | (Optional) CSewSeg segment block
+(Optional) [`csewseg_header`](#csewseg-header) | | | CSewSeg header
+(Optional) [`csewseg_segment_block`](#csewseg-segment-block) | | | CSewSeg segment block
  | | | (Optional) additional header / segment-block sequences.
 
 #### CSewSeg segment block
