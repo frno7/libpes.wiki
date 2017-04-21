@@ -5,10 +5,13 @@ Type | Bytes | Value | Description
 `u16` | 2 | `n` | Length of following string
 `char` | n | `section_name` | Section identification
 `section` | `variable` | | data depends on the block type
-`u32` | 4 | `0xFFFF0000` \| `0x00000000`| Control Codes: continue, stop.
-
+`u32` | 4 | `0xFFFF0000` \| `0x00000000`| [Header](PES-section#Control Codes)
 
 #### Control Codes
+
+Type | Bytes | Value | Description
+--- | ---: | --- | ---
+`u32` | 4 | `0xFFFF0000` \| `0x00000000`| Control Code: continue, stop.
 
 Each section is terminated with a control sequence of either 0xFFFF0000 (CONTINUE) or 0x00000000 (END). If, for example, the header is the only block it will end with 00000000.
 
@@ -32,11 +35,3 @@ Section | Description
 [CEmbNText](PES-CEmbNText-section) | Unknown
 [PEC](PEC-section) | Embedded PEC format
 
-#### Control-Code
-
-Each section is terminated with a control sequence of either 0xFFFF0000 (CONTINUE) or 0x00000000 (END). If, for example, the header is the only block it will end with 00000000.
-
-Type | Bytes | Value | Description
---- | ---: | --- | ---
-`u16` | 2 | `0xFFFF` or '0x0000' | If there is another section then FFFF, else 0000
-`u16` | 2 | `0x0000` | ControlCode
