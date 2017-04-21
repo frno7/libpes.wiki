@@ -3,7 +3,7 @@ Several parts of the PES format remain unknown and are not properly described in
 
 #### Affine transformation, the two extends
 
-Under what circumstances the [affine transformation](PES-header-section#affine-transform-subsection) matrix in the [CEmbOne section](PES-CEmbOne-section) is applied. --- All of them. Keep it identity matrix and it won't shift things around.
+Under what circumstances the [affine transformation](PES-object-section#affine-transform) matrix in the [CEmbOne section](PES-CEmbOne-section) is applied? --- All of them. Keep it identity matrix and it won't shift things around.
 
 Why are there two copies of the extends within the Geometry section. It is apparently critical enough that the same data be listed twice. Why? Are these absolute and relative extends depending on the affine transformation matrix? If so, which is which? Why do most shapes list a third copy of this same data somewhere internally? What does fiddling with these values do.
 
