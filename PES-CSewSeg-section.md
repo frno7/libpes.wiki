@@ -1,7 +1,18 @@
+The first [CSewSeg segment block](#csewseg-segment-block)'s header is in the [CEmbOne](PES-cembone-section) block. They are appended together for subsequent. So if the [PES header](PES-header-section) declares the number of blocks in this section.
+
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u16` | 2 | `7` | Length of following string
 `char` | 7 | `"CSewSeg"` | CSewSeg identification
+[`csewseg_segment_block`](#csewseg-segment-block) | | | CSewSeg segment block
+[`csewseg_header`](#csewseg-header) | | | (Optional) CSewSeg header
+[`csewseg_segment_block`](#csewseg-segment-block) | | | (Optional) CSewSeg segment block
+ | | | (Optional) additional header / segment-block sequences.
+
+#### CSewSeg segment block
+
+Type | Bytes | Value | Description
+--- | ---: | --- | ---
 [`csewseg_stitch_list`](#csewseg-stitch-list-subsection) | | | CSewSeg stitch list subsection
 [`csewseg_color_list`](#csewseg-color-list-subsection) | | | CSewSeg color list subsection
 
