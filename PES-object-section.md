@@ -1,8 +1,6 @@
 #### Geometry
 Type | Bytes | Value | Description
  --- | ---: | --- | ---
-`u16` | 2 | `7` | Length of following string
-`char` | 7 | `"CEmbOne"` | CEmbOne identification
 [`extents`](PES-object-section#extents) | 16 | | Extents, the hitbox for the particular object
 [`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform
 
