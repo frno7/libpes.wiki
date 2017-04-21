@@ -3,6 +3,10 @@
 **PES format**
   - [PES format overview](PES-format)
   - [PES section](PES-section)
+    - [PES objects sections](PES-object-section)
+      - [Geometry](PES-object-section#Geometry)
+      - [Block Description](PES-object-section#block-description)
+      - [Motif](PES-object-section#motif)
     - [PES header section](PES-header-section)
       - [Version 1](PES-header-section#version-1-header-section)
       - [Version 2](PES-header-section#version-2-header-section)
@@ -21,3 +25,4 @@
     - [PES CEmbNText section](PES-CEmbNText-section)
   - [PEC section](PEC-section)
   - [PEC thread palette](PEC-thread-palette)
+  - [Unknowns](Unknown)
