@@ -3,7 +3,7 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u16` | 2 | `8` | Length of following string
 `char` | 8 | `"CEmbRect"` | CEmbRect identification
-`section` | ? | [`block_description`](PES-object-section#block-description) |  Block Description
+`section` | 240 + motifs | [`block_description`](PES-object-section#block-description) |  Block Description
 `u16` | 2 | | corner_radius
 `u16` | 2 | | unknown
 `u16` | 2 | | left
