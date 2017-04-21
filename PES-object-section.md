@@ -120,3 +120,19 @@ Type | Bytes | Value | Description
 `s16` | 2 | | RegionExit
 `float` | 4 | | RegionExitv1    
 
+#### Motif
+Type | Bytes | Value | Description
+ --- | ---: | --- | ---
+`s16` | 2 | | tileLineCount
+`section` | variable | | [Tile Lines](PES-object-section#TileLine), tile lines
+
+#### TileLine
+
+Type | Bytes | Value | Description
+ --- | ---: | --- | ---
+`s16` | 2 | | unknown1
+`s16` | 2 | | unknown2
+`s16` | 2 | | unknown3
+`s16` | 2 | | unknown4
+`s16` | 2 | | tileLinePointCount
+`array` | count * 2 | | Point-Array
