@@ -14,7 +14,7 @@ Type | Bytes | Value | Description
 
 Each section is terminated with a control sequence of either 0xFFFF0000 (CONTINUE) or 0x00000000 (END). If, for example, the header is the only element it will end with 00000000.
 
-The 0x00000000 control code, mean the file needs to stop reading the file is over. If the control code is 0xFFFF0000 then it should continue reading. If the header declares there are zero stitch blocks but the control code says continue reading it will throw an error. If the header declares there is 1 section within the CEmbOne/CSewSeg block but the control code is 00000000 (even if the expected data is there) it will throw an error.
+The 0x00000000 control code means the file needs to stop reading; the file is over. If the control code is 0xFFFF0000 then it should continue reading. If the header declares there are zero stitch blocks but the control code says continue reading it will throw an error. If the header declares there is 1 section within the CEmbOne/CSewSeg block but the control code is 0x00000000 (even if the expected data is there) it will throw an error.
 
 #### Blocks
 
@@ -24,7 +24,7 @@ Type | Bytes | Value | Description
 `char` | n | `section_name` | Section identification
 `section` | `variable` | | data depends on the block type
 
-All sections contain 2 bytes of data before their names to declaring the length of the name. So CEmbRect is 8 digits so it has a u16 8, before the letters "CEmbRect" but CSewSeg has 7 digits so it that name is declared with u16 7. So if we have a CEmbRect section we will have a FFFF0000 (to say we should continue reading), 08 00 (little endian value 8) to say we have 8 characters in the name, then "CEmbRect" to declare the section.
+All sections contain 2 bytes of data before their names to declaring the length of the name. So CEmbRect is 8 digits so it has a u16 8, before the letters "CEmbRect" but CSewSeg has 7 digits so it that name is declared with u16 7. So if we have a CEmbRect section we will have a 0xFFFF0000 to say continue reading from the previous block or the header, 08 00 (little endian value 8) to say we have 8 characters in the name, then "CEmbRect" to declare the section.
 
 Section sizes are often variable in length, owing to the number of points in various sections etc. So exact byte offsets cannot be given, but they can be broken into sets of discrete objects within themselves.
 
@@ -33,12 +33,10 @@ Section | Description
 [Header](PES-header-section) | Format id, version, name, colors, etc.
 [CEmbOne](PES-CEmbOne-section) | Coordinate transformation matrix, etc.
 [CSewSeg](PES-CSewSeg-section) | Stitch sewing coordinates, etc.
-[CEmbCirc](PES-CEmbCirc-section) | Unknown
-[CEmbRect](PES-CEmbRect-section) | Unknown
+[CEmbCirc](PES-CEmbCirc-section) | Oval objects.
+[CEmbRect](PES-CEmbRect-section) | Rounded rectangle
 [CEmbLine](PES-CEmbLine-section) | Unknown
 [CEmbPunch](PES-CEmbPunch-section) | Unknown
 [CSewFigSeg](PES-CSewFigSeg-section) | Unknown
 [CLetter](PES-CLetter-section) | Unknown
 [CEmbNText](PES-CEmbNText-section) | Unknown
-[PEC](PEC-section) | Embedded PEC format
-
