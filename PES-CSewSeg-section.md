@@ -7,7 +7,7 @@ Type | Bytes | Value | Description
 [`csewseg_segment_block`](#csewseg-segment-block) | | | CSewSeg segment block
 (Optional) [`csewseg_header`](#csewseg-header) | | | CSewSeg header
 (Optional) [`csewseg_segment_block`](#csewseg-segment-block) | | | CSewSeg segment block
- | | | (Optional) additional header / segment-block sequences.
+... | | | (Optional) additional header / segment-block sequences.
 
 #### CSewSeg segment block
 
