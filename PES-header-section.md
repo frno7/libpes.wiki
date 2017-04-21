@@ -34,8 +34,6 @@ Type | Bytes | Value | Description
 `u16` | 2 | | Unknown, grid interval?
 `u16` | 2 | | Unknown, P9 curves?
 `u16` | 2 | | Unknown, optimize entry-exit points?
-`u16` | 2 | `0xFFFF` (typical) | Unknown
-`u16` | 2 | `0` (typical) | Unknown
 
 #### Version 3 header section
 
@@ -57,8 +55,6 @@ Type | Bytes | Value | Description
 `u16` | 2 | | Unknown, grid interval?
 `u16` | 2 | | Unknown, P9 curves?
 `u16` | 2 | | Unknown, optimize entry-exit points?
-`u16` | 2 | `0xFFFF` (typical) | Unknown
-`u16` | 2 | `0` (typical) | Unknown
 
 #### Version 4 header section
 
@@ -83,8 +79,6 @@ Type | Bytes | Value | Description
 `u8` | 1 | `1` (typical) | Unknown
 `u8` | 7 | `0` (typical) | Unknown
 `u16` | 2 | `1` (typical) | Unknown
-`u16` | 2 | `0xFFFF` (typical) | Unknown
-`u16` | 2 | `0` (typical) | Unknown
 
 #### Version 5 header section
 
@@ -112,8 +106,6 @@ Type | Bytes | Value | Description
 `u8` | 6 | `0` (typical) | Unknown
 [`color_list`](#color-list-subsection) | | | Color list subsection
 `u16` | 2 | `1` (typical) | Unknown
-`u16` | 2 | `0xFFFF` (typical) | Unknown
-`u16` | 2 | `0` (typical) | Unknown
 
 #### Version 6 header section
 
@@ -147,8 +139,7 @@ Type | Bytes | Value | Description
 `u8` | 6 | `0` (typical) | Unknown
 [`color_list`](#color-list-subsection) | | | Color list subsection
 `u16` | 2 | `1` (typical) | Unknown
-`u16` | 2 | `0xFFFF` (typical) | Unknown
-`u16` | 2 | `0` (typical) | Unknown
+
 
 #### Hoop size subsection
 
