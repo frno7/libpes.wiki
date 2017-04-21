@@ -15,5 +15,8 @@ These are generally just not mapped out.
 
 The rectangles and ovals can be placed each on top of each other but they still only create one CEmbRect and one CEmbCirc block, so if you have a rectangle on top of a circle on top of a rectangle, how does it know?
 
+#### Block version ranges.
+
+What versions do what blocks come in? Can I use an CEmbRect in version 3? I don't rightly know.
 
 
