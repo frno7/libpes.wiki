@@ -1,11 +1,16 @@
-The sections within PES are properly modular. They either occur or they do not occur. They occur in the same order, and changing this order will cause PE-DESIGN to crash.
+The sections within PES are properly modular. They either occur or they do not occur. They occur in the same order, and changing this order will cause PE-design to crash.
+
+Within the PES section of the PES format we have only three elements. [Header](PES-header-section), a [ControlCode](PES-section#ControlCodes), and [Blocks](PES-section#Blocks).
+
+The [Header](PES-header-section) differs based on the version. The header, like blocks, is followed by the control code. If there are no blocks then the controlcode 0x00000000 is used and the reading of the file terminates. If there are blocks following that, we get 0xFFFF0000. The final block is always terminated as 0x00000000.
+
+#### Blocks
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u16` | 2 | `n` | Length of following string
 `char` | n | `section_name` | Section identification
 `section` | `variable` | | data depends on the block type
-`u32` | 4 | `0xFFFF0000` \| `0x00000000`| [Header](PES-section#Control Codes)
 
 #### Control Codes
 
@@ -13,7 +18,10 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u32` | 4 | `0xFFFF0000` \| `0x00000000`| Control Code: continue, stop.
 
-Each section is terminated with a control sequence of either 0xFFFF0000 (CONTINUE) or 0x00000000 (END). If, for example, the header is the only block it will end with 00000000.
+Each section is terminated with a control sequence of either 0xFFFF0000 (CONTINUE) or 0x00000000 (END). If, for example, the header is the only element it will end with 00000000.
+
+
+### Overview
 
 This means whatever parsing the file needs to stop reading the file is over. If the control code is FF00 then it should continue reading. If the header declares there are zero stitch blocks but the control code says continue reading it will throw an error. If the header declares there is 1 section within the CEmbOne/CSewSeg block but the control code is 00000000 (even if that data is there) it will throw an error.
 
