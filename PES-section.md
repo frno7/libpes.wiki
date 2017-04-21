@@ -4,8 +4,8 @@ Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u16` | 2 | `n` | Length of following string
 `char` | n | `section_name` | Section identification
-'section' | variable | | data depends on the block type
-`u32` | 4 | `0xFFFF0000` (continue) `0x00000000` (stop) | Control Code
+`section` | `variable` | | data depends on the block type
+`u32` | 4 | `0xFFFF0000` \| `0x00000000`| Control Codes: continue, stop.
 
 
 #### Control Codes
