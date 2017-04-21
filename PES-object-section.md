@@ -3,14 +3,14 @@ Type | Bytes | Value | Description
  --- | ---: | --- | ---
 `u16` | 2 | `7` | Length of following string
 `char` | 7 | `"CEmbOne"` | CEmbOne identification
-`s16` | 2 | | Minimum x coordinate in [CSewSeg](PES-CSewSeg-section) section
-`s16` | 2 | | Minimum y coordinate in [CSewSeg](PES-CSewSeg-section) section
-`s16` | 2 | | Maximum x coordinate in [CSewSeg](PES-CSewSeg-section) section
-`s16` | 2 | | Maximum y coordinate in [CSewSeg](PES-CSewSeg-section) section
-`s16` | 2 | | Minimum x coordinate in [CSewSeg](PES-CSewSeg-section) section (repeated?)
-`s16` | 2 | | Minimum y coordinate in [CSewSeg](PES-CSewSeg-section) section (repeated?)
-`s16` | 2 | | Maximum x coordinate in [CSewSeg](PES-CSewSeg-section) section (repeated?)
-`s16` | 2 | | Maximum y coordinate in [CSewSeg](PES-CSewSeg-section) section (repeated?)
+`s16` | 2 | | left
+`s16` | 2 | | top
+`s16` | 2 | | right
+`s16` | 2 | | bottom
+`s16` | 2 | | leftPosition
+`s16` | 2 | | topPosition
+`s16` | 2 | | rightPosition
+`s16` | 2 | | bottomPosition
 [`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform
 
 #### Affine-transform
