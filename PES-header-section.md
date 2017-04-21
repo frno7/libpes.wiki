@@ -13,11 +13,9 @@ Type | Bytes | Value | Description
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0001"` | Version 1
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
-`u16` | 2 | `0` \| `1` \| ? | Unknown
-`u16` | 2 | `1` (typical) | Unknown
-`u16` | 2 | `1` (typical) | Unknown
-`u16` | 2 | `0xFFFF` (typical) | Unknown
-`u16` | 2 | `0` (typical) | Unknown
+`u16` | 2 | `0` \| `1` \| ? | 0 = hoopSize 100mm x 100mm, else 130mm x 180mm
+`u16` | 2 | `1` (typical) | Use Existing Design Area
+`u16` | 2 | `1` (typical) | [CSewSeg segment block count](PES-CSewSeg-section) The number of CSewSeg segment blocks, as distinct from the number of segments within that block.
 
 #### Version 2 header section
 
