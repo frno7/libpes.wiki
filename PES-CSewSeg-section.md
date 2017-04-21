@@ -40,7 +40,7 @@ Type | Bytes | Value | Description
 `u16` | 2 | | Block index where change of thread takes effect, starting from zero
 `u16` | 2 | | In PES versions 1 through 4 this is a [PEC thread palette](PEC-thread-palette) index and in versions 5 and 6 this is a [thread index](PES-header-section#color-list-subsection) defined in the [PES header section](PES-header-section)
 
-#### header
+#### Header
 The header for the first block is contained within the [CEmbOne](PES-CEmbOne-section) section. However, if the [PES Header](PES-header-section) specified that there would be more than one CSewSeg object these headers will be appended along with additional stitchgroups.
 
 Type | Bytes | Value | Description
@@ -55,5 +55,3 @@ Type | Bytes | Value | Description
 `s16` | 2 | | [CSewSeg](PES-CSewSeg-section) height
 `u8` | 8 | `0` (typical) | Unknown
 `u16` | 2 | | [CSewSeg](PES-CSewSeg-section) block count
-`u16` | 2 | `0xFFFF` (typical) | Unknown
-`u16` | 2 | `0` (typical) | Unknown
