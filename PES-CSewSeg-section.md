@@ -4,8 +4,6 @@ Type | Bytes | Value | Description
 `char` | 7 | `"CSewSeg"` | CSewSeg identification
 [`csewseg_stitch_list`](#csewseg-stitch-list-subsection) | | | CSewSeg stitch list subsection
 [`csewseg_color_list`](#csewseg-color-list-subsection) | | | CSewSeg color list subsection
-`u16` | 2 | `0` (typical) | Unknown
-`u16` | 2 | `0` (typical) | Unknown
 
 #### CSewSeg stitch list subsection
 
