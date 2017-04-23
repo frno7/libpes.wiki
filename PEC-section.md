@@ -10,9 +10,9 @@ Type | Bytes | Value | Description
 `u8` | 1 | `6` (typical) | Thumbnail image width in bytes, with 8 bit pixels per byte, so `6` would mean 6×8 = 48 pixels per line
 `u8` | 1 | `38` (typical) | Thumbnail image height in pixels
 `u8` | 12 | `0x00` \| `0x20` \| `0x64` \| `0xFF` \| ? | Unknown
-`u8` | 1 | N1 | Number of colors minus one
-`u8` | 1 + N1 | | Palette index
-`u8` | 462 - N1 | `0x20` (typical) | Unknown
+`u8` | 1 | _N_ | Number of colors minus one
+`u8` | 1 + _N_ | | Palette index
+`u8` | 462&nbsp;-&nbsp;_N_ | `0x20` (typical) | Unknown
 
 Then follows the second part of the PEC section.
 
