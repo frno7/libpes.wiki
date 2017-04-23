@@ -1,45 +1,46 @@
 Some basic forms are found within many different PES sections.
 
 #### Geometry
+
 Type | Bytes | Value | Description
  --- | ---: | --- | ---
-[`extents`](PES-object-section#extents) | 16 | | Extents, the hitbox for the particular object
-[`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform
+[`extents`](#extents) | 16 | | Extents, the hitbox for the particular object
+[`affine_transform`](#affine-transform) | 24 | | Affine transform
 
-#### extents
+#### Extents
+
 The distinction between these two copies of the same data is currently unknown.
 
 Type | Bytes | Value | Description
  --- | ---: | --- | ---
-`s16` | 2 | | left
-`s16` | 2 | | top
-`s16` | 2 | | right
-`s16` | 2 | | bottom
-`s16` | 2 | | leftPosition
-`s16` | 2 | | topPosition
-`s16` | 2 | | rightPosition
-`s16` | 2 | | bottomPosition
+`s16` | 2 | | Left
+`s16` | 2 | | Top
+`s16` | 2 | | Right
+`s16` | 2 | | Bottom
+`s16` | 2 | | Left position
+`s16` | 2 | | Top position
+`s16` | 2 | | Right position
+`s16` | 2 | | Bottom position
 
+#### Affine transform
 
-#### Affine-transform
-
-And affine transformation is 9 floating points, usually stored as 6 (because the other three are always 0,0,1). It's a matrix by which any series of affine [geometric operations](https://www.youtube.com/watch?v=vQ60rFwh2ig) namely scaling, skewing, and transforming can be performed in a single calculation for any number of points. We should usually just use the identity matrix.
+And [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) is 9 floating point values, usually stored as 6 (because the other three are always 0, 0, 1). It’s a matrix by which any series of affine [geometric operations](https://www.youtube.com/watch?v=vQ60rFwh2ig) namely scaling, skewing, and transforming can be performed in a single calculation for any number of points. We should usually just use the identity matrix.
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
-`f32` | 4 | `1.0f` (identity) | Row 1 column 1, scale X, of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `0.0f` (identity) | Row 2 column 1, skew Y, of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `0.0f` (identity) | Row 1 column 2, skew X, of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `1.0f` (identity) | Row 2 column 2, scale Y, of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `0.0f` (identity) | Row 1 column 3, transform X, of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
-`f32` | 4 | `0.0f` (identity) | Row 2 column 3, transform Y, of [affine transformation](https://en.wikipedia.org/wiki/Affine_transformation) matrix
+`f32` | 4 | `1.0f` (identity) | Row 1 column 1, scale X
+`f32` | 4 | `0.0f` (identity) | Row 2 column 1, skew Y
+`f32` | 4 | `0.0f` (identity) | Row 1 column 2, skew X
+`f32` | 4 | `1.0f` (identity) | Row 2 column 2, scale Y
+`f32` | 4 | `0.0f` (identity) | Row 1 column 3, translation X
+`f32` | 4 | `0.0f` (identity) | Row 2 column 3, translation Y
 
 #### Block Description
 These are the preamble for most shape forms like [CEmbRect](PES-CEmbRect-section) and [CEmbCirc section](PES-CEmbCirc-section) and effectively all objects which can be filled shapes with stitches.
 
 Type | Bytes | Value | Description
  --- | ---: | --- | ---
-`section` | 40 | | [Block Geometry](PES-object-section#geometry), Extents and Affine Transformation
+`section` | 40 | | [Block Geometry](PES-object-section#geometry), extents and affine transformation
 `s16` | 2 | | Is Open Path?
 `s16` | 2 | | UseOutline
 `s16` | 2 | | Outline Stitch Type, 0 = Zigzag, 1 = run Stitch
@@ -63,7 +64,7 @@ Type | Bytes | Value | Description
 `s16` | 2 | | Fill Type
 `s16` | 2 | | Region Density
 `s16` | 2 | | Use Gradation
-`short_array` | 2xn | | GradationValues
+`short_array` | 2 × _N_ | | GradationValues
 `s16` | 2 | | UseAdditionalColorInGradation
 `s16` | 2 | | Gradation Second Color
 `s16` | 2 | | IsStitchDirectionVariable
@@ -76,7 +77,7 @@ Type | Bytes | Value | Description
 `s16` | 2 | | useFillAreaUnderSewing
 `s16` | 2 | | FillAreaUnderSewingType, 0 = one direction, 1 = both directions.
 `s16` | 2 | | RunningStitchPath, (comment "half-stitch?")
-`s16` | 2 | 20 | ProgrammableFillPatternIndex (comment "20")
+`s16` | 2 | `20` | ProgrammableFillPatternIndex (comment "20")
 `s16` | 2 | | ProgrammableFillWidth
 `s16` | 2 | | ProgrammableFillHeight
 `s16` | 2 | | ProgrammableFillRowOrColumn 
@@ -85,9 +86,9 @@ Type | Bytes | Value | Description
 `s16` | 2 | | ProgrammableFillDirection (comment: "WHERE IS PULL COMP")
 `s16` | 2 | | UseBaseSewing     (comment: "Motif section")
 `s16` | 2 | | Pull Compensation
-`s16` | 2 | 0, false (default) | UseMotifPattern1
+`s16` | 2 | `0`, false (default) | UseMotifPattern1
 `section` | ? | | [Motif](PES-object-section#motif)
-`s16` | 2 | 0, false (default) | UseMotifPattern2    
+`s16` | 2 | `0`, false (default) | UseMotifPattern2    
 `section` | ? | | [Motif](PES-object-section#motif)
 `s16` | 2 | | MotifRowOffset
 `s16` | 2 | | MotifStitchDirection
@@ -97,18 +98,18 @@ Type | Bytes | Value | Description
 `s16` | 2 | | pipingStitchRunPitch
 `s16` | 2 | | pipingStitchRunFrequency
 `s16` | 2 | | CrossStitchSizeMeasure, 0 for size, 1 for ct, (comment: CrossStitch section)
-`s16` | 2 | 25 (default) | CrossStitchSizeInMM
-`s16` | 2 | 2 (default) | CrossStitchTimes
-`s16` | 2 | 20 (default) | RadialDensity 
-`s16` | 2 | 20 (default) | RadialRunPitch    
+`s16` | 2 | `25` (default) | CrossStitchSizeInMM
+`s16` | 2 | `2` (default) | CrossStitchTimes
+`s16` | 2 | `20` (default) | RadialDensity 
+`s16` | 2 | `20` (default) | RadialRunPitch    
 `s16` | 2 | | RadialCenterX (comment: 961)
 `s16` | 2 | | RadialCenterY (comment: 847)
-`s16` | 2 | 20 (default) | ConcentricCircleDensity
-`s16` | 2 | 20 (default) | ConcentricCircleRunPitch
+`s16` | 2 | `20` (default) | ConcentricCircleDensity
+`s16` | 2 | `20` (default) | ConcentricCircleRunPitch
 `s16` | 2 | | ConcentricCircleCenterX (comment: 961)
 `s16` | 2 | | ConcentricCircleCenterY (comment: 847)
-`s16` | 2 | 20 (default) | SpiralDensity
-`s16` | 2 | 20 (default) | SpiralRunPitch
+`s16` | 2 | `20` (default) | SpiralDensity
+`s16` | 2 | `20` (default) | SpiralRunPitch
 `s16` | 2 | | StipplingRunPitch
 `s16` | 2 | | StipplingSpacing
 `s16` | 2 | | OutlineEntryv1
@@ -121,18 +122,19 @@ Type | Bytes | Value | Description
 `float` | 4 | | RegionExitv1    
 
 #### Motif
-Type | Bytes | Value | Description
- --- | ---: | --- | ---
-`s16` | 2 | | tileLineCount
-`section` | variable | | [Tile Lines](PES-object-section#TileLine), tile lines
-
-#### TileLine
 
 Type | Bytes | Value | Description
  --- | ---: | --- | ---
-`s16` | 2 | | unknown1
-`s16` | 2 | | unknown2
-`s16` | 2 | | unknown3
-`s16` | 2 | | unknown4
-`s16` | 2 | | tileLinePointCount
-`array` | count * 2 | | Point-Array
+`s16` | 2 | | Tile line count
+`section` | | | [Tile Lines](PES-object-section#TileLine), tile lines
+
+#### Tile line
+
+Type | Bytes | Value | Description
+ --- | ---: | --- | ---
+`s16` | 2 | | Unknown
+`s16` | 2 | | Unknown
+`s16` | 2 | | Unknown
+`s16` | 2 | | Unknown
+`s16` | 2 | _N_ | Tile line point count
+`array` | 2 × _N_ | | Point array
