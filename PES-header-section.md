@@ -13,9 +13,9 @@ Type | Bytes | Value | Description
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0001"` | Version 1
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
-`u16` | 2 | `0` \| `1` \| ? | 0 = hoopSize 100mm x 100mm, else 130mm x 180mm
-`u16` | 2 | `1` (typical) | Use Existing Design Area
-`u16` | 2 | `1` (typical) | [CSewSeg segment block count](PES-CSewSeg-section) The number of CSewSeg segment blocks, as distinct from the number of segments within that block.
+`u16` | 2 | `0` \| `1` | Hoop size where `0` is 100×100 mm², else 130×180 mm²
+`u16` | 2 | `0` \| `1` | Use Existing Design Area
+`u16` | 2 | | [CSewSeg segment block count](PES-CSewSeg-section) The number of CSewSeg segment blocks, as distinct from the number of segments within that block.
 
 #### Version 2 header section
 
@@ -145,23 +145,23 @@ Type | Bytes | Value | Description
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
-`u16` | 2 | | Hoop width [millimeter]
-`u16` | 2 | | Hoop height [millimeter]
+`u16` | 2 | | Hoop width [mm]
+`u16` | 2 | | Hoop height [mm]
 
 #### Description strings subsection
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
-`u8` | 1 | S1 | Length of following string
-`char` | S1 | | Design string
-`u8` | 1 | S2 | Length of following string
-`char` | S2 | | Category string
-`u8` | 1 | S3 | Length of following string
-`char` | S3 | | Author string
-`u8` | 1 | S4 | Length of following string
-`char` | S4 | | Keywords string
-`u8` | 1 | S5 | Length of following string
-`char` | S5 | | Comments string
+`u8` | 1 | _S1_ | Length of following string
+`char` | _S1_ | | Design string
+`u8` | 1 | _S2_ | Length of following string
+`char` | _S2_ | | Category string
+`u8` | 1 | _S3_ | Length of following string
+`char` | _S3_ | | Author string
+`u8` | 1 | _S4_ | Length of following string
+`char` | _S4_ | | Keywords string
+`u8` | 1 | _S5_ | Length of following string
+`char` | _S5_ | | Comments string
 
 #### Color list subsection
 
@@ -174,16 +174,16 @@ Type | Bytes | Value | Description
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
-`u8` | 1 | S1 | Length of following string
-`char` | S1 | `"336"` \| `"575"` \| etc. | Color code
+`u8` | 1 | _S1_ | Length of following string
+`char` | _S1_ | `"336"` \| `"575"` \| etc. | Color code
 `u8` | 1 | `0 ` – `255` | Red component of [RGB color model](https://en.wikipedia.org/wiki/RGB_color_model)
 `u8` | 1 | `0 ` – `255` | Green component of [RGB color model](https://en.wikipedia.org/wiki/RGB_color_model)
 `u8` | 1 | `0 ` – `255` | Blue component of [RGB color model](https://en.wikipedia.org/wiki/RGB_color_model)
 `u8` | 1 | `0` (typical) | Unknown
 `u8` | 1 | `0xA` \| `0xB` \| ? | Color type?
 `u8` | 3 | `0` (typical) | Unknown
-`u8` | 1 | S2 | Length of following string
-`char` | S2 | `"17"` \| `"21"` \| etc. | [PEC thread palette](PEC-thread-palette) index?
-`u8` | 1 | S3 | Length of following string
-`char` | S3 | `"Isacord 40"` \| etc. | Thread type
+`u8` | 1 | _S2_ | Length of following string
+`char` | _S2_ | `"17"` \| `"21"` \| etc. | [PEC thread palette](PEC-thread-palette) index?
+`u8` | 1 | _S3_ | Length of following string
+`char` | _S3_ | `"Isacord 40"` \| etc. | Thread type
 `u8` | 1 | `0` (typical) | Unknown
