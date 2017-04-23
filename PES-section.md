@@ -6,7 +6,7 @@ The [header](PES-header-section) differs based on the version. The header, like 
 
 #### Control codes
 
-If a format does not know how large it is or whether particular elements exist or not it cannot know whether there's more data. And since there's a [PEC section](PEC-section) appended to the end of these files, it's impossible to know where they end without some form of control code (or paying attention to where the pec-seek value says and deciding the PES section is the rest of the code before that).
+If a format does not know how large it is or whether particular elements exist or not it cannot know whether there's more data. And since there's a [PEC section](PEC-section) appended to the end of these files, it's impossible to know where they end without some form of control code (or paying attention to what the absolute PEC byte offset value is and deciding the PES section is the rest of the data before that).
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
