@@ -3,7 +3,7 @@ The first part of the PEC section is 512 bytes.
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 19 | | Label string prefixed with `"LA:"` and padded with space (`0x20`)
-`char` | 1 | `'\r'` | Carrige return character
+`char` | 1 | `'\r'` | carriage return character
 `u8` | 11 | `0x20` (typical) | Unknown
 `u8` | 1 | `0x20` \| `0xFF` \| ? | Unknown
 `u16` | 2 | `0x00FF` (typical) | Unknown
