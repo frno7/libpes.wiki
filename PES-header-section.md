@@ -175,7 +175,7 @@ Type | Bytes | Value | Description
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u8` | 1 | _S1_ | Length of following string
-`char` | _S1_ | `"336"` \| `"575"` \| etc. | Color code
+`char` | _S1_ | `"336"` \| `"575"` \| etc. | Color code, numeric 0-6 digit number.
 `u8` | 1 | `0 ` – `255` | Red component of [RGB color model](https://en.wikipedia.org/wiki/RGB_color_model)
 `u8` | 1 | `0 ` – `255` | Green component of [RGB color model](https://en.wikipedia.org/wiki/RGB_color_model)
 `u8` | 1 | `0 ` – `255` | Blue component of [RGB color model](https://en.wikipedia.org/wiki/RGB_color_model)
@@ -183,7 +183,8 @@ Type | Bytes | Value | Description
 `u8` | 1 | `0xA` \| `0xB` \| ? | Color type?
 `u8` | 3 | `0` (typical) | Unknown
 `u8` | 1 | _S2_ | Length of following string
-`char` | _S2_ | `"17"` \| `"21"` \| etc. | [PEC thread palette](PEC-thread-palette) index?
+`char` | _S2_ | `"Magenta"` \| `"Orange"` \| etc. | Description.
 `u8` | 1 | _S3_ | Length of following string
-`char` | _S3_ | `"Isacord 40"` \| etc. | Thread type
-`u8` | 1 | `0` (typical) | Unknown
+`char` | _S3_ | `"ISACORD"` \| `"RA Polyester"` \| etc. | Brand
+`u8` | 1 | _S4_ | Length of following string
+`char` | _S4_ | `"My thread Chart"` \| `"Stock"` | etc. | Color chart name (Usually _S4_ is 0, and this is absent)
