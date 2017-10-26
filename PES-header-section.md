@@ -180,11 +180,11 @@ Type | Bytes | Value | Description
 `u8` | 1 | `0 ` – `255` | Green component of [RGB color model](https://en.wikipedia.org/wiki/RGB_color_model)
 `u8` | 1 | `0 ` – `255` | Blue component of [RGB color model](https://en.wikipedia.org/wiki/RGB_color_model)
 `u8` | 1 | `0` (typical) | Unknown
-`u8` | 1 | `0x0` \| `0x1` \| | `0x2` \| `0xA` \| `0xB` \|  ? | Color Type. 0 is custom list color. 1 is list color (Eg. 1615  MA Polyneon). 2 is an applique, description is either 100, 101, 102 (APPLIQUE MATERIAL, APPLIQUE POSITION, APPLIQUE respectively). A is custom color, not from a list eg (Red, Wilcom). B is Version 4 special list brother specific color.
+`u8` | 1 | `0x0` \| `0x1` \| `0x2` \| `0xA` \| `0xB` \| Color Type. 0 is custom list color. 1 is list color (Eg. 1615  MA Polyneon). 2 is an applique, description is either 100, 101, 102 (APPLIQUE MATERIAL, APPLIQUE POSITION, APPLIQUE respectively). A is custom color, not from a list eg (Red, Wilcom). B is Version 4 special list brother specific color.
 `u8` | 3 | `0` (typical) | Unknown (type might be u32).
 `u8` | 1 | _S2_ | Length of following string
 `char` | _S2_ | `"Magenta"` \| `"Orange"` \| etc. | Description.
 `u8` | 1 | _S3_ | Length of following string
 `char` | _S3_ | `"ISACORD"` \| `"RA Polyester"` \| etc. | Brand
 `u8` | 1 | _S4_ | Length of following string
-`char` | _S4_ | `"My thread Chart"` \| `"Stock"` | etc. | Color chart name (Usually _S4_ is 0, and this is absent)
+`char` | _S4_ | `"My thread Chart"` \| `"Stock"` \| etc. | Color chart name (Usually _S4_ is 0, and this is absent)
