@@ -138,7 +138,7 @@ Type | Bytes | Value | Description
 [`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform
 `u8` | 6 | `0` (typical) | Unknown
 [`color_list`](#color-list-subsection) | | | Color list subsection
-`u16` | 2 | `1` (typical) | Unknown
+`u16` | 2 | | [CSewSeg segment block count](PES-CSewSeg-section) The number of CSewSeg segment blocks, as distinct from the number of segments within that block.
 
 
 #### Hoop size subsection
