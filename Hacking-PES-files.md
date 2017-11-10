@@ -24,6 +24,10 @@ Likewise PE-DESIGN does not read any of the PEC block data, with the exception o
 
 Between the PES blocks between which there are two control codes 00 00 00 00 and FF FF 00 00 which mean END-OF-FILE and CONTINUE. It is the case that after the 00 00 00 00 code, PE-DESIGN stops reading. It will throw no error for any data beyond that section. And stops reading. Between the 00 00 00 00 stop and the PEC block, you could put any data. So long as the PES block is valid, and the PEC seek value is accurate, you could have a valid .pec file with both a complete PEC block and a complete PES block and a bunch of any data between them.
 
+In special cases, where the design goes outside the the allowed hoop within PE-Design the program itself will save the data without saving the card data which leads to a blank PEC section. While it exists it contains a name 0 colors (0xFF) a blank image, and some trailing zeros.
+
+
+
 # Hijacking
 
 Because you can omit the PES Block and still use it with embroidery machines, it's entirely possible to write your own custom format, replacing the PES Block with your own data or custom format. Though obviously the preferred method should be writing either fully consistent PES and PEC blocks or writing a minimal PES header and full PEC block, and then using your own file to save your own data.
