@@ -15,7 +15,7 @@ Type | Bytes | Value | Description
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `0` \| `1` | Hoop size where `0` is 100×100 mm², else 130×180 mm²
 `u16` | 2 | `0` \| `1` | Use Existing Design Area
-`u16` | 2 | | [CSewSeg segment block count](PES-CSewSeg-section) The number of CSewSeg segment blocks, as distinct from the number of segments within that block.
+`u16` | 2 | | [CSewSeg segment block count](PES-CSewSeg-section) The number of Objects. In version 1 this is the same as the number of CSewSeg blocks, as distinct from the number of segments within that block.
 
 #### Version 2 header section
 
@@ -138,7 +138,7 @@ Type | Bytes | Value | Description
 [`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform
 `u8` | 6 | `0` (typical) | Unknown
 [`color_list`](#color-list-subsection) | | | Color list subsection
-`u16` | 2 | | [CSewSeg segment block count](PES-CSewSeg-section) The number of CSewSeg segment blocks, as distinct from the number of segments within that block.
+`u16` | 2 | `1` (typical) | The number of Objects, this is the number of objects within the PES document and is not limited to the number of CSewSeg blocks. If there are two SewSeg objects and 2 Rectangle objects, this will be 4.
 
 
 #### Hoop size subsection
