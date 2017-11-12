@@ -63,7 +63,7 @@ For these, we must ensure our segments are flagged 0,1,0,1,0,1,0. That our jumps
 * 2 bytes 0x8001, 01 80. End Segment
 (We didn't call a color change event, but we ensured that the initial color is established)
 
-(Color Change, Middle)
+#### Color Change, Middle
 * 2 bytes: 0, we are not sewing this
 * 2 bytes: Color, color index. Index of old color.
 * 2 byte: 1, length of stitches.
@@ -94,14 +94,14 @@ For these, we must ensure our segments are flagged 0,1,0,1,0,1,0. That our jumps
 * NN bytes, X position, Y position (relative to the position given to the StitchGroup description).
 * 2 bytes 0x8001, 01 80. End Segment
 
-### COLOR CHANGE.
+### Color change.
 
 We now write the color change log. 
-* 4 bytes: Number of color changes
+* 2 bytes: Number of color changes
 
 For each color change:
-* 2 bytes: Color Change, old index value.
 * 2 bytes: Section at which this change occurred. (Note this must account for the initialization and the padding sections we added.
+* 2 bytes: Color Change, old index value.
 
 Continue to Write PEC Elements.
 
@@ -113,7 +113,7 @@ Write "#PEC0001"
 Continue to Write PEC Elements.
 
 ## Write Truncated PES v.1
-In accordance to [hacking pes](Hacking-PES-file) document:
+In accordance to [hacking PES files](Hacking-PES-files) document:
 Write #PES0001
 Write 0x1C 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
 Write PEC Elements.
