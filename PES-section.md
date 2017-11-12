@@ -47,9 +47,11 @@ Version 6 is known to have the following sections.
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
-`u32` | 4 | 0x00000000 | 4 bytes of zeros.
-`u32` | 4 | 0x00000000 | 4 bytes of zeros.
-[`order`](#order-subsection) | n * 8 | | order
+`u32` | 4 | 0x00000000 | 4 bytes of zeros. (unknown)
+`u32` | 4 | 0x00000000 | 4 bytes of zeros. (unknown)
+[`order`](#order-subsection) | n * 8 | | order data
+
+Note: N is equal to the declared number of objects + 1 in the header. It's equal to the number of color transitions, it is unknown what the first set of zeros mean. It could be similar to the [CSewSeg](PES-CSewSeg-section#csewseg_colors) section which has an entry for each transition and thus always says the 0th color is used first on the 0th colorblock.
 
 
 #### order subsection
