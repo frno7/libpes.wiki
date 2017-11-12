@@ -1,6 +1,6 @@
 The sections within PES are properly modular. They either occur or they do not occur. They occur in the same order, and changing this order will cause a crash.
 
-Within the PES section of the PES format we have only four elements. The [header](PES-header-section), a [control code](PES-section#ControlCodes), [blocks](PES-section#Blocks), [color section](PES-section#Color/Order)
+Within the PES section of the PES format we have only four elements. The [header](PES-header-section), a [control code](PES-section#ControlCodes), [blocks](PES-section#Blocks), and later version have a [group-order section](PES-section#Group-Order) element.
 
 The [header](PES-header-section) differs based on the version. The header, like blocks, is followed by the control code. If there are no blocks then the header is followed by the control code `0x0000 0x0000`. If instead there are blocks following the header, this is indicated with `0xFFFF 0x0000`. The final block is terminated with `0x0000 0x0000`.
 
@@ -42,31 +42,20 @@ Section | Description
 [CLetter](PES-CLetter-section) | Unknown
 [CEmbNText](PES-CEmbNText-section) | Unknown
 
-#### Color-Order
-
+#### Group-Order
+Version 6 is known to have the following sections.
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
-`u16` | 2 | _N_ | Number of following colors
-[`color`](#color-subsection) | 4 × _N_ | | color subsection
-`u16` | 2 | 0x0000 | 2 bytes of zeros. control codes?
-`u16` | 2 | 0x0000 | 2 bytes of zeros. control codes?
-  - | 0 | | Version 1 of PES Ends here, version 6 is known to have the following sections.
 `u32` | 4 | 0x00000000 | 4 bytes of zeros.
 `u32` | 4 | 0x00000000 | 4 bytes of zeros.
 [`order`](#order-subsection) | 16 * N | | order subsection
 
-#### color subsection
-
-Type | Bytes | Value | Description
---- | ---: | --- | ---
-`u16` | 2 | | Block index where change of thread takes effect, starting from zero
-`u16` | 2 | | In PES versions 1 through 4 this is a [PEC thread palette](PEC-thread-palette) index and in versions 5 and 6 this is a [thread index](PES-header-section#color-list-subsection) defined in the [PES header section](PES-header-section)
 
 #### order subsection
 The order is omitted in version 1. But is known to exist in version 6 and likely since version 4. It governs the ordering of the sections. If a file is reordered in PE-Design it isn't changed in any of the structure but the order is changed in the order here.
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
-`u32` | 4 | 0, 1, 2, 3 | Type, 0 CSewSeg Block, 1 CEmbCirc, 2 CEmbRect? (Exact meanings unknown)
+`u32` | 4 | 0, 1, 2, 3 | Group Index, 0.
 `u32` | 4 | 0, 1, 2, 3... | Section number.
 
