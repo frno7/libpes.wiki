@@ -41,7 +41,7 @@ We must write the following things to disk.
 * 2 bytes: 7, length of "CSewSeg"
 * 7 bytes: "CSewSeg"
 
-### Writing Segment Information
+#### Writing Segment Information
 For these, we must ensure our segments are flagged 0,1,0,1,0,1,0. That our jumps are 0, that our stitches are 1, that our color changes are 0, we pad with jumps and stitches to nowhere to maintain this. We assume that we jump to the location, then color change, then stitch as relevant.
 
 #### Color Change, Initialize
@@ -105,6 +105,68 @@ For each color change:
 
 Continue to Write PEC Elements.
 
+## Write PES v.6
+When writing PES v.6 we must note that the PES colors are not the index colors from the PEC-Threads but rather the colors we defined in the header.
+
+* Write, 8 bytes, "#PES0060"
+* Write, 2 bytes, 1, // 0 = 100x100 else 130x180 or above
+* Write, 1 byte, 0x30, dunno
+* Write, 1 byte, 0x32, dunno. 
+* Write, 1 byte, name length (if this is 0, name is omitted)
+* Write, name length bytes, name.
+* Write, 1 byte, category length (if this is 0, category is omitted)
+* Write, category length bytes, category.
+* Write, 1 byte, author length (if this is 0, author is omitted)
+* Write, author length bytes, author.
+* Write, 1 byte, keywords length (if this is 0, keywords is omitted)
+* Write, keywords length bytes, keywords.
+* Write, 1 byte, comments length (if this is 0, comment is omitted)
+* Write, comment length bytes, comment.
+* Write, 2 bytes, 0, optimizeHoopChange false
+* Write, 2 bytes, 0, DesignPageIsCustom false.
+* Write, 2 bytes, 0x64, HoopWidth
+* Write, 2 bytes, 0x64, HoopHeight
+* Write, 2 bytes, 0, Design Page Area
+* Write, 2 bytes, 0xC8, designWidth
+* Write, 2 bytes, 0xC8, designHeight
+* Write, 2 bytes, 0x64, designPageSectionWidth
+* Write, 2 bytes, 0x64, designPageSectionHeight
+* Write, 2 bytes, 0x64, p6, unknown but 100.
+* Write, 2 bytes, 0x07, designPageBackgroundColor
+* Write, 2 bytes, 0x13, designPageForegroundColor
+* Write, 2 bytes, 0x01, ShowGrid true.
+* Write, 2 bytes, 0x01, WithAxes true
+* Write, 2 bytes, 0x00, SnapToGrid false
+* Write, 2 bytes 100, GridInterval 100
+* Write, 2 bytes, 0x01, p9, unknown
+* Write, 2 bytes, 0, OptimizeEntryExitPoints false
+* Write, 1 byte, 0, fromImageStringLength, if non-zero file name must follow.
+* Write, 4 bytes, float(1f), image scaleX
+* Write, 4 bytes, float(0f), image
+* Write, 4 bytes, float(0f), image
+* Write, 4 bytes, float(1f), image scaleY
+* Write, 4 bytes, float(0f), image
+* Write, 4 bytes, float(0f), image
+* Write, 2 bytes, 0, numberOfProgrammableFillPatterns
+* Write, 2 bytes, 0, NumberOfMotifPatterns
+* Write, 2 bytes, 0, NumberOfFeatherPatterns
+* Write, 2 bytes, #colors, numberOfThreads.
+* Write, n bytes, threads:
+* Write, 2 bytes, 1, Objects In Pes.
+
+* Write block data in the same way as V.1
+
+We should end after the color log of the CSewSeg block. With the 0x0000 0x0000 terminator.
+
+* Write, 8 bytes, 0 0 0 0 0 0 0 0
+* Write, n order data chunks. Where n is the same as the number of color changes we wrote in the colors section.
+
+These consist of:
+* Write, 4 bytes, i
+* Write, 4 bytes, 0
+
+Continue to Write PEC Elements.
+
 
 ## Write PEC v.1
 
@@ -117,7 +179,7 @@ In accordance with [hacking PES files](Hacking-PES-files):
 * Write #PES0001
 * Write 1 byte 0x16
 * Write 13 bytes 0x00
-Write PEC Elements.
+Continue to Write PEC Elements.
 
 The PES block, in total, is:
 * 23 50 45 53 30 30 30 31 16 00 00 00 00 00 00 00 00 00 00 00 00 00
