@@ -44,11 +44,12 @@ Section | Description
 
 #### Group-Order
 Version 6 is known to have the following sections.
+
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `u32` | 4 | 0x00000000 | 4 bytes of zeros.
 `u32` | 4 | 0x00000000 | 4 bytes of zeros.
-[`order`](#order-subsection) | 16 * N | | order subsection
+[`order`](#order-subsection) | n * 8 | | order
 
 
 #### order subsection
