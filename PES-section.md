@@ -1,12 +1,12 @@
 The sections within PES are properly modular. They either occur or they do not occur. They occur in the same order, and changing this order will cause a crash.
 
-Within the PES section of the PES format we have only three elements. The [header](PES-header-section), a [control code](PES-section#ControlCodes), and [blocks](PES-section#Blocks).
+Within the PES section of the PES format we have only four elements. The [header](PES-header-section), a [control code](PES-section#ControlCodes), [blocks](PES-section#Blocks), [color section](PES-section#Color/Order)
 
 The [header](PES-header-section) differs based on the version. The header, like blocks, is followed by the control code. If there are no blocks then the header is followed by the control code `0x0000 0x0000`. If instead there are blocks following the header, this is indicated with `0xFFFF 0x0000`. The final block is terminated with `0x0000 0x0000`.
 
 #### Control codes
 
-If a format does not know how large it is or whether particular elements exist or not it cannot know whether there's more data. And since there's a [PEC section](PEC-section) appended to the end of these files, it's impossible to know where they end without some form of control code (or paying attention to what the absolute PEC byte offset value is and deciding the PES section is the rest of the data before that).
+If a format does not know how large it is or whether particular elements exist or not it cannot know whether there's more data. And since there's a [PEC section](PEC-section) appended to the end of these files, it's impossible to know where they end without some form of control code (or paying attention to what the absolute PEC byte offset value is and deciding the PES section is the rest of the data before that). The version 1 was heavily reliant on control codes. Later version much less so.
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
@@ -41,3 +41,27 @@ Section | Description
 [CSewFigSeg](PES-CSewFigSeg-section) | Unknown
 [CLetter](PES-CLetter-section) | Unknown
 [CEmbNText](PES-CEmbNText-section) | Unknown
+
+#### Color/Order
+
+Type | Bytes | Value | Description
+--- | ---: | --- | ---
+`u16` | 2 | N | The number of sections being described.
+`u16` | 2*N | color | The number of sections being described.
+`u16` | 2*N | section | The number of sections being described.
+
+For version 1 this is complete and followed 0x0000 0x0000 for the control code.
+Type | Bytes | Value | Description
+--- | ---: | --- | ---
+`u16` | 2 | 0x0000 | 2 bytes of zeros.
+`u16` | 2 | 0x0000 | 2 bytes of zeros.
+
+For version 6, the ordering is appended.
+
+Type | Bytes | Value | Description
+--- | ---: | --- | ---
+`u32` | 8 | unknown (0) | 8 bytes of zeros.
+`u32` | 4*N | Unknown 0 | this is always 0.
+`u32` | 4*N | 0, 1, 2, 3... | this is always block number.
+
+The order is omitted in version 1. But is known to exist in version 6 and likely since version 4. It governs the ordering of the sections. If a file is reordered in PE-Design it isn't changed in any of the structure but the order is changed in the order here.
