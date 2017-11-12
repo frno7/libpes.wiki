@@ -9,13 +9,14 @@ We must write the following things to disk.
 * 2 bytes: 1 (hoop size, 130mm 180mm)
 * 2 bytes: 1 (we are going to write only one stitchblock object).
 * 4 bytes: FF FF 00 00, end the header.
+
+### Write CEmbOne
 * 2 bytes: 7 (length of text "EmbOne")
 * 7 bytes: "EmbOne"
 * 2 bytes: 0, minX (we're passing on this)
 * 2 bytes: 0, minY (we're passing on this)
 * 2 bytes: 0, maxX (we're passing on this)
 * 2 bytes: 0, maxY (we're passing on this).
-(Starting StitchGroup definition)
 * 2 bytes: 0, minX (we're passing on this)
 * 2 bytes: 0, minY (we're passing on this)
 * 2 bytes: 0, maxX (we're passing on this)
@@ -34,7 +35,7 @@ We must write the following things to disk.
 * 4 bytes, 0, unknown.
 * 4 bytes, 0 unknown.
 * 2 bytes, number of segments + (2 * colorChanges), this is going to be the number of segments we will need to use.
-* (End StitchGroup definition)
+
 * 4 bytes FF FF 00 00, end block.
 
 ### Write CSewSeg
@@ -151,7 +152,21 @@ When writing PES v.6 we must note that the PES colors are not the index colors f
 * Write, 2 bytes, 0, NumberOfMotifPatterns
 * Write, 2 bytes, 0, NumberOfFeatherPatterns
 * Write, 2 bytes, #colors, numberOfThreads.
-* Write, n bytes, threads:
+
+*** Write, 1 byte, catalogNumber string length**
+*** Write, 0-6 byte, catalogNumber should be 0-6 digits long numeric.**
+*** Write, 1 byte, red **
+*** Write, 1 byte, green**
+*** Write, 1 byte, blue**
+*** Write, 1 bytes, 0, unknown.**
+*** Write, 4 bytes, 0xA, thread type.**
+*** Write, 1 byte, Description length**
+*** Write, n bytes, Description**
+*** Write, 1 byte, Brand length**
+*** Write, n bytes, Brand**
+*** Write, 1 byte, Chart length**
+*** Write, n bytes, Chart**
+
 * Write, 2 bytes, 1, Objects In Pes.
 
 * Write block data in the same way as V.1
