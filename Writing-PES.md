@@ -1,4 +1,4 @@
-#### Write PES V.1
+## Write PES V.1
 We can read PES and PEC for all versions by reading the color data and stitch data from the PEC block. But, the typical use case is going to be writing a successful PES file.
 [all writes should be done Little Endian].
 
@@ -41,10 +41,10 @@ We must write the following things to disk.
 * 2 bytes: 7, length of "CSewSeg"
 * 7 bytes: "CSewSeg"
 
-## Writing Segment Information
+### Writing Segment Information
 For these, we must ensure our segments are flagged 0,1,0,1,0,1,0. That our jumps are 0, that our stitches are 1, that our color changes are 0, we pad with jumps and stitches to nowhere to maintain this. We assume that we jump to the location, then color change, then stitch as relevant.
 
-### Color Change, Initialize
+#### Color Change, Initialize
 * 2 bytes: 1 this is a stitch.
 * 2 bytes color, color index.
 * 2 bytes 2, needs a length of at least two to not be a color change.
@@ -94,7 +94,7 @@ For these, we must ensure our segments are flagged 0,1,0,1,0,1,0. That our jumps
 * NN bytes, X position, Y position (relative to the position given to the StitchGroup description).
 * 2 bytes 0x8001, 01 80. End Segment
 
-#### COLOR CHANGE.
+### COLOR CHANGE.
 
 We now write the color change log. 
 * 4 bytes: Number of color changes
@@ -106,14 +106,13 @@ For each color change:
 Continue to Write PEC Elements.
 
 
-#### Write PEC v.1
+## Write PEC v.1
 
 File should end with .pec
-
 Write "#PEC0001"
 Continue to Write PEC Elements.
 
-#### Write Truncated PES v.1
+## Write Truncated PES v.1
 In accordance to [hacking pes](Hacking-PES-file) document:
 Write #PES0001
 Write 0x1C 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
