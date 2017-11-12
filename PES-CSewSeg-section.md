@@ -35,20 +35,6 @@ Type | Bytes | Value | Description
 `s16` | 2 | | Stitch x coordinate
 `s16` | 2 | | Stitch y coordinate
 
-#### CSewSeg color list subsection
-
-Type | Bytes | Value | Description
---- | ---: | --- | ---
-`u16` | 2 | _N_ | Number of following colors
-[`csewseg_color`](#csewseg-color-subsection) | 4 × _N_ | | CSewSeg color subsection
-
-#### CSewSeg color subsection
-
-Type | Bytes | Value | Description
---- | ---: | --- | ---
-`u16` | 2 | | Block index where change of thread takes effect, starting from zero
-`u16` | 2 | | In PES versions 1 through 4 this is a [PEC thread palette](PEC-thread-palette) index and in versions 5 and 6 this is a [thread index](PES-header-section#color-list-subsection) defined in the [PES header section](PES-header-section)
-
 #### Header
 The header for the first block is contained within the [CEmbOne](PES-CEmbOne-section) section. However, if the [PES Header](PES-header-section) specified that there would be more than one CSewSeg object these headers will be appended along with additional stitchgroups.
 
