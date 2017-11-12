@@ -1,9 +1,24 @@
 ## Writing PEC
 
-Once the PES is written the PEC block is needed. It is the same for all versions, including the colors which use the PECThreads. In versions of PES after 4 with the advent of thread descriptions in the header, these color codes are overloaded the loading routine in most software. Most all loaders will use a hybrid of the PES header for the colors, and the PEC block for the color values.
+Once the PES is written the PEC block is needed. It is the same for all versions, including the colors which use the PECThreads.
 
-This makes some technically acceptable actions problematic. Two colors could get pigeoned holed to the same PECThread index value but be different colors. The machine will use those colors for the readout, and accept that when a color change happens that it moves to the next needle, but because software like Wilcom will use those values as a thread lookup, you must avoid reusing the same number of a technically different thread. If #17 is the closest color to the first thread, so it calls that 17. And #17 is closest color to the second thread, it should not use #17 again. Technically the PEC file itself could give a thread order 17 17 which means that it has a color change from thread color #17 to thread color #17, which registers as a valid color change and might refer to two different threads, but this should be avoided to be maximally compatible.
+In versions of PES after 4 with the advent of thread descriptions in the header, these color codes are overloaded the loading routine in most software. Most all loaders will use a hybrid of the PES header for the colors, and the PEC block for the color values. This makes some technically acceptable actions problematic.
 
+### Consideration of the Wilcom Bug
+
+A bug in Wilcom's reading of how to make this valid leads to two different interpretations. 
+
+Properly in PE-Design, if you reuse the same thread it doesn't add another thread entry to the thread table at the start. Rather it lists the unique threads. So if you used black, white, black, white, red, black, white. Brother would say you used 3 threads and define them in the header. In the PEC file it would list these 14 1D 14 1D 05 14 1D. Assigning the first thread value to 14, the second to 1D, and the third finally to 05.
+
+Wilcom however, loads the thread table as three threads black, white, red, then completely ignores the order listed in the PEC table and uses them in a cycle coloring them black, red, white, black, red, white, black. This bug is easily duplicated.
+
+When saving PE-Design will save the unique threads. When saving Wilcom will save all threads, in a list, repeating them as needed. And it will pigeon hole colors into being the nearest relevant color, when writing the PEC. However, Wilcom writes the PES file with the table colors referring to the header, so PE-Design loads these correctly. However they are previewed by PE-Design as wrong when you check the Open Dialog.
+
+So when these colors get pigeon-holed into the same PECThread index value but refer to different colors, PE-Design will interpret them incorrectly, in the rare preview of the stitches. However, if we only provide the unique colors table as PES properly requires, Wilcom will read these in error if there a duplicate color, prior to exhausting all unique colors.
+
+The embroidery machine will use those PEC colors for the preview screens, and accept that when a color change happens that it moves to the next needle. If #17 is the closest color to the first thread, so it calls that 17. And #17 is closest color to the second thread, it should not use #17 again. But, properly PE-Design takes #17 to always refer to the same thread no matter what. And Wilcom won't care, and just cycle to the next thread in it's chart.
+
+The problem here is a bit of a catch-22. If you read/write the files properly, there will be a rather notable incompatibility with Wilcom. And it'll work fine with PE-Design. If you read/write the files in Wilcom's way, PE-Design will load the PES blocks fine and seem to work without issue outside of preview on load, and Wilcom will also work correctly for the most part, even though it's technically still wrong and will suffer in a few minor ways.
 
 
 ## Write PEC Elements
