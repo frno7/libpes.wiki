@@ -190,6 +190,11 @@ So for 3 elements we would write (not including the 00 00 00 00 terminator this 
 
 Continue to Write PEC Elements.
 
+## Write Truncated v.6
+The valid header for a blank v.6 PES file is:
+23 50 45 53 30 30 36 30 64 00 00 00 01 00 30 31 00 00 00 00 00 01 00 00 00 64 00 64 00 00 00 C8 00 C8 00 64 00 64 00 64 00 0C 00 13 00 01 00 00 00 00 00 19 00 00 00 00 00 00 00 00 80 3F 00 00 00 00 00 00 00 00 00 00 80 3F 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+This works but suffers from some rather notable oddities since the colors are absent and expected. PE-Design loads blank as there's no data for it. Wilcom loads with random colors, despite there still being valid PEC colors in the PEC block.
 
 ## Write PEC v.1
 
@@ -210,11 +215,12 @@ The PES block, in total, is:
 No software other than PE-Design will notice, and PE-Design will load normally and display a blank document.
 
 ## Writing Ultra-Trucated PES v.1
+In accordance with [hacking PES files](Hacking-PES-files):
 
 * Write #PES0001
 * Write 0x0c 0x00 0x00 0x00
 
-This PES block is in total: "#PES0001" 'u32' 12 (0C 00 00 00)
+This PES block is in total: "#PES0001" 'u32' 12 (0C 00 00 00), the truncated header is 12 bytes in total. The magic number tag and the 4 bytes that says the PEC file starts at the 12th (0x0C) byte.
 
 PE-Design will crash, but no other software will notice that there's no PES or header.
 
