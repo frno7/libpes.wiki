@@ -18,8 +18,9 @@ This makes some technically acceptable actions problematic. Two colors could get
 * Write 1 byte, 0x26, Graphics size information.
 * Write 12 bytes, 0x20, 12 spaces.
 * Write 1 byte, #Color_Changes, (n) number of color changes.
-* Write 1 byte, #Index Color of that change.
+* Write n bytes, #Index Color each change.
 * Write (463-n) spaces, that is to say pad color changes to 463 in total.
+(This is 512 bytes from the start of the PEC FILE)
 * Write 2 bytes, 0x00 0x00, two bytes of zeros.
 * Write 3 bytes, (NOTE: 3 bytes) position of graphics offset value. (20 + PEC_ENCODE)
 * Write 1 byte: 0x31
