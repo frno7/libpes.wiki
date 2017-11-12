@@ -36,7 +36,7 @@ Type | Bytes | Value | Description
 `s16` | 2 | | Stitch y coordinate
 
 
--#### CSewSeg color list subsection
+#### CSewSeg color list subsection
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
