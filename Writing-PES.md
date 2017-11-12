@@ -153,32 +153,40 @@ When writing PES v.6 we must note that the PES colors are not the index colors f
 * Write, 2 bytes, 0, NumberOfFeatherPatterns
 * Write, 2 bytes, #colors, numberOfThreads.
 
-*** Write, 1 byte, catalogNumber string length**
-*** Write, 0-6 byte, catalogNumber should be 0-6 digits long numeric.**
-*** Write, 1 byte, red **
-*** Write, 1 byte, green**
-*** Write, 1 byte, blue**
-*** Write, 1 bytes, 0, unknown.**
-*** Write, 4 bytes, 0xA, thread type.**
-*** Write, 1 byte, Description length**
-*** Write, n bytes, Description**
-*** Write, 1 byte, Brand length**
-*** Write, n bytes, Brand**
-*** Write, 1 byte, Chart length**
-*** Write, n bytes, Chart**
+For each thread:
+* Write, 1 byte, catalogNumber string length
+* Write, 0-6 byte, catalogNumber should be 0-6 digits long numeric.
+* Write, 1 byte, red 
+* Write, 1 byte, green
+* Write, 1 byte, blue
+* Write, 1 bytes, 0, unknown.
+* Write, 4 bytes, 0xA, thread type.
+* Write, 1 byte, Description length
+* Write, n bytes, Description
+* Write, 1 byte, Brand length
+* Write, n bytes, Brand
+* Write, 1 byte, Chart length
+* Write, n bytes, Chart
 
+After threads, back to header.
 * Write, 2 bytes, 1, Objects In Pes.
 
-* Write block data in the same way as V.1
+Write block data in the same way as V.1, except using predefined colors rather than PEC Thread.
+* Write CEmbOne block
+* Write CSewSeg block
+We should end after the color log of the CSewSeg block. With the four byte, 0x0000 0x0000 terminator.
 
-We should end after the color log of the CSewSeg block. With the 0x0000 0x0000 terminator.
-
-* Write, 8 bytes, 0 0 0 0 0 0 0 0
+#### Write Order Data.
+* Write, 8 bytes, 0 0 0 0 0 0 0 0, (this makes 12 zeros in a row with the terminator).
 * Write, n order data chunks. Where n is the same as the number of color changes we wrote in the colors section.
 
-These consist of:
+Each Order Chunk.
 * Write, 4 bytes, i
 * Write, 4 bytes, 0
+
+So for 3 elements we would write (not including the 00 00 00 00 terminator this comes right after):
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00
+
 
 Continue to Write PEC Elements.
 
