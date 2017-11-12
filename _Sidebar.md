@@ -25,7 +25,8 @@
     - [PES CEmbNText section](PES-CEmbNText-section)
   - [PEC section](PEC-section)
   - [PEC thread palette](PEC-thread-palette)
-  - [Write Routine](writing-PES)
+  - [Write PES](writing-PES)
+  - [Write PEC](writing-PEC)
   - [Unknowns](Unknown)
 
 
