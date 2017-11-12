@@ -113,22 +113,40 @@ Write "#PEC0001"
 Continue to Write PEC Elements.
 
 ## Write Truncated PES v.1
-In accordance to [hacking PES files](Hacking-PES-files) document:
-Write #PES0001
-Write 0x1C 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+In accordance with [hacking PES files](Hacking-PES-files):
+* Write #PES0001
+* Write 1 byte 0x16
+* Write 13 bytes 0x00
 Write PEC Elements.
 
-#### Write PEC Elements
+The PES block, in total, is:
+* 23 50 45 53 30 30 30 31 16 00 00 00 00 00 00 00 00 00 00 00 00 00
 
-Write "LA:"
-Write name of file, this is typically truncated at 8.
-Write some more stuff.
+No software other than PE-Design will notice, and PE-Design will load normally and display a blank document.
+
+## Writing Ultra-Trucated PES v.1
+
+* Write #PES0001
+* Write 0x0c 0x00 0x00 0x00
+
+This PES block is in total: "#PES0001" 'u32' 12 (0C 00 00 00)
+
+PE-Design will crash, but no other software will notice that there's no PES or header.
+
+Write PEC Elements.
+
+## Write PEC Elements
+
+* Write "LA:"
+* Write name of file, this is typically truncated at 8 characters.
+* Write some more stuff.
 
 #### Write Graphics
-1 copy of blank.
-N copies of blank. (where N is the number of colors used).
+* 1 copy of blank.
+* N copies of blank. (where N is the number of colors used).
 
 Where blank is defined as:
+
 (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00,
 (byte) 0xF0, (byte) 0xFF, (byte) 0xFF, (byte) 0xFF, (byte) 0xFF, (byte) 0x0F,
 (byte) 0x08, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x10,
