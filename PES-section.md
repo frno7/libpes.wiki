@@ -51,7 +51,7 @@ Type | Bytes | Value | Description
 `u32` | 4 | 0x00000000 | 4 bytes of zeros. (unknown)
 [`order`](#order-subsection) | n * 8 | | order data
 
-Note: N is equal to the declared number of objects + 1 in the header. It's equal to the number of color transitions, it is unknown what the first set of zeros mean. It could be similar to the [CSewSeg](PES-CSewSeg-section#csewseg_colors) section which has an entry for each transition and thus always says the 0th color is used first on the 0th colorblock.
+Note: N is equal to the declared number of objects + 1 in the header. It's equal to the number of color transitions, it is unknown what the first set of zeros mean. It could be similar to the [`csewseg_color`](#csewseg-color-subsection) section which has an entry for each transition and thus always says the 0th color is used first on the 0th colorblock.
 
 
 #### order subsection
@@ -59,6 +59,10 @@ The order is omitted in version 1. But is known to exist in version 6 and likely
 
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
-`u32` | 4 | 0, 1, 2, 3 | Group Index, 0.
-`u32` | 4 | 0, 1, 2, 3... | Section number.
+`u32` | 4 | 0, 1, 2, 3 | Section number.
+`u32` | 4 | 0, 1, 2, 3... | Group Index, 0.
+
+This element governs the grouping and ordering of the various objects in the file. How it actually does that is still unknown.
+
+
 
