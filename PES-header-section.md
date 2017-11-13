@@ -87,25 +87,32 @@ Type | Bytes | Value | Description
 `char` | 4 | `"#PES"` | Identification
 `char` | 4 | `"0050"` | Version 5
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
-`u16` | 2 | `1` (typical) | Unknown
+`u16` | 2 | `1` (typical) | "Hoop Size Indicator"
 `u8` | 1 | `0x30` (typical) | Unknown
 `u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
 [`description_strings`](#description-strings-subsection) | | | Description strings
-`u16` | 2 | `0` (typical) | Unknown, optimize hoop change?
+`u16` | 2 | `0` (typical) | "Optimize Hoop Change"
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
 `u16` | 2 | `0` (typical) | Unknown, sewing area?
-`u16` | 2 | `7` (typical) | Unknown, design page background color?
-`u16` | 2 | `19` (typical) | Unknown, design page foreground color?
-`u16` | 2 | `0` \| `1` \| ? | Unknown, show grid?
-`u16` | 2 | `1` (typical) | Unknown, with axes?
-`u16` | 2 | `0` \| `1` \| ? | Unknown, snap to grid?
-`u16` | 2 | `100` (typical) | Unknown, grid interval?
-`u8` | 1 | `1` (typical) | Unknown
-`u8` | 4 | `0` (typical) | Unknown
-[`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform
-`u8` | 6 | `0` (typical) | Unknown
-[`color_list`](#color-list-subsection) | | | Color list subsection
+`u16` | 2 | `7` (typical) | Design Page Background Color?
+`u16` | 2 | `19` (typical) | Design Page Foreground Color
+`u16` | 2 | `0` \| `1` \| ? | "Show Grid"
+`u16` | 2 | `1` (typical) | "With Axes"
+`u16` | 2 | `0` \| `1` \| ? | "Snap To Grid"
+`u16` | 2 | `100` (typical) | "Grid Interval"
 `u16` | 2 | `1` (typical) | Unknown
+`u16` | 2 | `0` (typical) | "OptimizeEntryExitPoints"
+`u8` | 1 | _S0_ `0` (typical) | "fromImageStringLength"
+`char` | _S0_ | | Path string
+[`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform of image
+`u16` | 2 | _S1_ `0` (typical) | Number of programmable fill patterns
+[`fill patterns`](#programmable-fill-subsection) | _S1_ * ? | Programmable fill patterns
+`u16` | 2 | _S2_ `0` (typical) | Number of programmable Motif
+[`motif`](#motif-subsection) | _S2_ * ? | Motif
+`u16` | 2 | _S3_ `0` (typical) | Number of feather patterns
+[`feather patterns`](#feather-patterns-subsection) | _S3_ * ? | Feather Patterns
+[`color_list`](#color-list-subsection) | | | Color list subsection
+`u16` | 2 | `1` (typical) | The number of Objects, this is the number of objects within the PES document and is not limited to the number of CSewSeg blocks. If there are two SewSeg objects and 2 Rectangle objects, this will be 4.
 
 #### Version 6 header section
 
