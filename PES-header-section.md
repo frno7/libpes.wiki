@@ -3,7 +3,7 @@ The first 12 bytes of the header section are common to all versions. PES version
 Type | Bytes | Value | Description
 --- | ---: | --- | ---
 `char` | 4 | `"#PES"` | Identification
-`char` | 4 | `"0001"` \| `"0020"` \| `"0025"` \| `"0030"` \| `"0040"` \| `"0050"` \|`"0055"` \| `"0060"` | Version 1, 2, 2.5, 3, 4, 5, 5.5 or 6
+`char` | 4 | `"0001"` \| `"0020"` \| `"0025"` \| `"0030"` \| `"0040"` \| `"0050"` \|`"0055"` \| `"0056"` \|`"0060"` | Version 1, 2, 2.5, 3, 4, 5, 5.5, 5.6 or 6
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 
 #### Version 1 header section
