@@ -35,6 +35,26 @@ Type | Bytes | Value | Description
 `u16` | 2 | | Unknown, P9 curves?
 `u16` | 2 | | Unknown, optimize entry-exit points?
 
+#### Version 2.5 header section
+
+Type | Bytes | Value | Description
+--- | ---: | --- | ---
+`char` | 4 | `"#PES"` | Identification
+`char` | 4 | `"0025"` | Version 2.5
+`u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
+`u16` | 2 | `1` (typical) | Unknown
+`u16` | 2 | `0` (typical) | Unknown
+[`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
+`u16` | 2 | | Unknown, sewing area?
+`u16` | 2 | | Unknown, design page background color?
+`u16` | 2 | | Unknown, design page foreground color?
+`u16` | 2 | | Unknown, show grid?
+`u16` | 2 | | Unknown, with axes?
+`u16` | 2 | | Unknown, snap to grid?
+`u16` | 2 | | Unknown, grid interval?
+`u16` | 2 | | Unknown, P9 curves?
+`u16` | 2 | | Unknown, optimize entry-exit points?
+`u16` | 2 | `1` (typical) | The number of Objects, this is the number of objects within the PES document and is not limited to the number of CSewSeg blocks. If there are two SewSeg objects and 2 Rectangle objects, this will be 4.
 #### Version 3 header section
 
 Type | Bytes | Value | Description
@@ -133,7 +153,7 @@ Type | Bytes | Value | Description
 `u16` | 2 | `200` (typical) | DesignHeight
 `u16` | 2 | `100` (typical) | DesignPageWidth
 `u16` | 2 | `100` (typical) | DesignPageHeight
-`u16` | 2 | `100` (typical) | Unknown
+`u16` | 2 | `100` (typical) | Undisplayed Unknown Design Property, must fall within same range as designPageWidth and Height. Makes no difference other than validation check.
 `u16` | 2 | `7` (typical) | "Design Page Background Color"
 `u16` | 2 | `19` (typical) | "Design Page Foreground Color"
 `u16` | 2 | `0` \| `1` \| ? | "Show Grid"
