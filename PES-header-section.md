@@ -139,7 +139,7 @@ Type | Bytes | Value | Description
 `char` | _S0_ | | Path string
 [`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform of image
 `u16` | 2 | _S1_ `0` (typical) | Number of programmable fill patterns
-[`fill patterns`](#programmable-fill-subsection) | ? | Programmable fill patterns
+[`fill patterns`](#programmable-fill-subsection) | _S1_ * ? | Programmable fill patterns
 `u16` | 2 | _S2_ `0` (typical) | Number of programmable Motif
 [`motif`](#motif-subsection) | _S2_ * ? | Motif
 `u16` | 2 | _S3_ `0` (typical) | Number of feather patterns
