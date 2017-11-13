@@ -63,8 +63,7 @@ Type | Bytes | Value | Description
 `char` | 4 | `"0030"` | Version 3
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `1` (typical) | Unknown
-`u8` | 1 | `0x30` (typical) | Unknown
-`u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
+`char` | 2 | `01` \| `02` \| `10` | Subversion?
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
 `u16` | 2 | | Unknown, sewing area?
 `u16` | 2 | | Unknown, design page background color?
@@ -84,8 +83,7 @@ Type | Bytes | Value | Description
 `char` | 4 | `"0040"` | Version 4
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `1` (typical) | Unknown
-`u8` | 1 | `0x30` (typical) | Unknown
-`u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
+`char` | 2 | `01` \| `02` \| `10` | Subversion?
 [`description_strings`](#description-strings-subsection) | | | Description strings
 `u8` | 2 | `0` (typical) | Unknown
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
@@ -108,8 +106,7 @@ Type | Bytes | Value | Description
 `char` | 4 | `"0050"` | Version 5
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `1` (typical) | "Hoop Size Indicator"
-`u8` | 1 | `0x30` (typical) | Unknown
-`u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
+`char` | 2 | `01` \| `02` \| `10` | Subversion?
 [`description_strings`](#description-strings-subsection) | | | Description strings
 `u16` | 2 | `0` (typical) | "Optimize Hoop Change"
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
@@ -142,8 +139,7 @@ Type | Bytes | Value | Description
 `char` | 4 | `"0060"` | Version 6
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `1` (typical) | Hoop Size Indicator
-`u8` | 1 | `0x30` (typical) | Unknown, Other hoopdata?
-`u8` | 1 | `0x31` \| `0x32` \| ? | Unknown, Other hoopdata
+`char` | 2 | `01` \| `02` \| `10` | Subversion?
 [`description_strings`](#description-strings-subsection) | | | Description strings
 `u16` | 2 | `0` (typical) | Optimize Hoop Change
 `u16` | 2 | `0` (typical) | Design Page Is Custom
