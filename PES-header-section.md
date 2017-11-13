@@ -15,7 +15,7 @@ Type | Bytes | Value | Description
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 `u16` | 2 | `0` \| `1` | Hoop size where `0` is 100×100 mm², else 130×180 mm²
 `u16` | 2 | `0` \| `1` | Use Existing Design Area
-`u16` | 2 | | [CSewSeg segment block count](PES-CSewSeg-section) The number of Objects. In version 1 this is the same as the number of CSewSeg blocks, as distinct from the number of segments within that block.
+`u16` | 2 | | [CSewSeg segment block count](PES-CSewSeg-section) The number of objects. In version 1 this is the same as the number of CSewSeg blocks, as distinct from the number of segments within that block. In PE-Design objects are the things you can select.
 
 #### Version 2 header section
 
@@ -114,32 +114,44 @@ Type | Bytes | Value | Description
 `char` | 4 | `"#PES"` | PES Identification
 `char` | 4 | `"0060"` | Version 6
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
-`u16` | 2 | `1` (typical) | Unknown
-`u8` | 1 | `0x30` (typical) | Unknown
-`u8` | 1 | `0x31` \| `0x32` \| ? | Unknown
+`u16` | 2 | `1` (typical) | Hoop Size Indicator
+`u8` | 1 | `0x30` (typical) | Unknown, Other hoopdata?
+`u8` | 1 | `0x31` \| `0x32` \| ? | Unknown, Other hoopdata
 [`description_strings`](#description-strings-subsection) | | | Description strings
-`u16` | 2 | `0` (typical) | Unknown, optimize hoop change?
-`u16` | 2 | `0` (typical) | Unknown, design page is custom?
+`u16` | 2 | `0` (typical) | Optimize Hoop Change
+`u16` | 2 | `0` (typical) | Design Page Is Custom
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
-`u16` | 2 | `0` (typical) | Unknown, sewing area?
-`u16` | 2 | `200` (typical) | Unknown
-`u16` | 2 | `200` (typical) | Unknown
+`u16` | 2 | `0` (typical) | Sewing Area, "Design Page Area"= 0, "UseExistingDesignArea"= 1
+`u16` | 2 | `200` (typical) | DesignWidth
+`u16` | 2 | `200` (typical) | DesignHeight
+`u16` | 2 | `100` (typical) | DesignPageWidth
+`u16` | 2 | `100` (typical) | DesignPageHeight
 `u16` | 2 | `100` (typical) | Unknown
-`u16` | 2 | `100` (typical) | Unknown
-`u16` | 2 | `100` (typical) | Unknown
-`u16` | 2 | `7` (typical) | Unknown, design page background color?
-`u16` | 2 | `19` (typical) | Unknown, design page foreground color?
-`u16` | 2 | `0` \| `1` \| ? | Unknown, show grid?
-`u16` | 2 | `1` (typical) | Unknown, with axes?
-`u16` | 2 | `0` (typical) | Unknown, snap to grid?
-`u16` | 2 | `15` \| `100` \| ? | Unknown, grid interval?
-`u8` | 1 | `1` (typical) | Unknown
-`u8` | 4 | `0` (typical) | Unknown
-[`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform
-`u8` | 6 | `0` (typical) | Unknown
+`u16` | 2 | `7` (typical) | "Design Page Background Color"
+`u16` | 2 | `19` (typical) | "Design Page Foreground Color"
+`u16` | 2 | `0` \| `1` \| ? | "Show Grid"
+`u16` | 2 | `1` (typical) | "With Axes"
+`u16` | 2 | `0` (typical) | "Snap To Grid"
+`u16` | 2 | `15` \| `100` \| ? | "Grid Interval"
+`u16` | 2 | `1` | Unknown
+`u16` | 2 | `0` (typical) | "OptimizeEntryExitPoints"
+`u8` | 1 | _S0_ `0` (typical) | "fromImageStringLength"
+`char` | _S0_ | | Path string
+[`affine_transform`](PES-object-section#affine-transform) | 24 | | Affine transform of image
+`u16` | 2 | _S1_ `0` (typical) | Number of programmable fill patterns
+[`fill patterns`](#programmable-fill-subsection) | ? | Programmable fill patterns
+`u16` | 2 | _S2_ `0` (typical) | Number of programmable Motif
+[`motif`](#motif-subsection) | _S2_ * ? | Motif
+`u16` | 2 | _S3_ `0` (typical) | Number of feather patterns
+[`feather patterns`](#feather-patterns-subsection) | _S3_ * ? | Feather Patterns
 [`color_list`](#color-list-subsection) | | | Color list subsection
 `u16` | 2 | `1` (typical) | The number of Objects, this is the number of objects within the PES document and is not limited to the number of CSewSeg blocks. If there are two SewSeg objects and 2 Rectangle objects, this will be 4.
 
+#### Programmable fill subsection
+
+#### Motif subsection
+
+#### Feather Pattern Subsection
 
 #### Hoop size subsection
 
