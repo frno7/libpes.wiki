@@ -25,7 +25,7 @@ Type | Bytes | Value | Description
 `char` | 4 | `"0020"` | Version 2
 `u32` | 4 | | Absolute [PEC section](PEC-section) byte offset
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
-`u16` | 2 | | Unknown, sewing area?
+`u16` | 2 | | Hoop Rotation, 90° 1 = rotate.
 `u16` | 2 | | Unknown, design page background color?
 `u16` | 2 | | Unknown, design page foreground color?
 `u16` | 2 | | Unknown, show grid?
@@ -45,7 +45,7 @@ Type | Bytes | Value | Description
 `u16` | 2 | `1` (typical) | Unknown
 `u16` | 2 | `0` (typical) | Unknown
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
-`u16` | 2 | | Unknown, sewing area?
+`u16` | 2 | | Hoop Rotation, 90° 1 = rotate.
 `u16` | 2 | | Unknown, design page background color?
 `u16` | 2 | | Unknown, design page foreground color?
 `u16` | 2 | | Unknown, show grid?
@@ -65,7 +65,7 @@ Type | Bytes | Value | Description
 `u16` | 2 | `1` (typical) | Unknown
 `char` | 2 | `01` \| `02` \| `10` | Subversion?
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
-`u16` | 2 | | Unknown, sewing area?
+`u16` | 2 | | Hoop Rotation, 90° 1 = rotate.
 `u16` | 2 | | Unknown, design page background color?
 `u16` | 2 | | Unknown, design page foreground color?
 `u16` | 2 | | Unknown, show grid?
@@ -87,7 +87,7 @@ Type | Bytes | Value | Description
 [`description_strings`](#description-strings-subsection) | | | Description strings
 `u8` | 2 | `0` (typical) | Unknown
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
-`u16` | 2 | `0` (typical) | Unknown, sewing area?
+`u16` | 2 | | Hoop Rotation, 90° 1 = rotate.
 `u16` | 2 | `7` (typical) | Unknown, design page background color?
 `u16` | 2 | `19` (typical) | Unknown, design page foreground color?
 `u16` | 2 | `0` \| `1` \| ? | Unknown, show grid?
@@ -110,7 +110,7 @@ Type | Bytes | Value | Description
 [`description_strings`](#description-strings-subsection) | | | Description strings
 `u16` | 2 | `0` (typical) | "Optimize Hoop Change"
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
-`u16` | 2 | `0` (typical) | Unknown, sewing area?
+`u16` | 2 | | Hoop Rotation, 90° 1 = rotate.
 `u16` | 2 | `7` (typical) | Design Page Background Color?
 `u16` | 2 | `19` (typical) | Design Page Foreground Color
 `u16` | 2 | `0` \| `1` \| ? | "Show Grid"
@@ -144,7 +144,7 @@ Type | Bytes | Value | Description
 `u16` | 2 | `0` (typical) | Optimize Hoop Change
 `u16` | 2 | `0` (typical) | Design Page Is Custom
 [`hoop_size`](#hoop-size-subsection) | 4 | | Hoop size
-`u16` | 2 | `0` (typical) | Sewing Area, "Design Page Area"= 0, "UseExistingDesignArea"= 1
+`u16` | 2 | | Hoop Rotation, 90° 1 = rotate.
 `u16` | 2 | `200` (typical) | DesignWidth
 `u16` | 2 | `200` (typical) | DesignHeight
 `u16` | 2 | `100` (typical) | DesignPageWidth
